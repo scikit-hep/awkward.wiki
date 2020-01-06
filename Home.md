@@ -22,21 +22,21 @@ High-level classes (Python `awkward1.Array` or `awkward1.Record`) only have `Arr
 `Content` subclasses in C++ or `awkward1.layout.Content` subclasses in Python own array data and describe the array "at a low-level." Each `Content` subclass maps to an individual `Type`, but several `Content` subclasses can map to the same `Type`.
 
    * [RawArray](RawArray.md) _(C++ template parameter: `T`; type: PrimitiveType)_: one-dimensional array of fixed-width C++ type `T`. This is a header-only class, usable only in C++.
-   * [NumpyArray](NumpyArray.md) _(parameters: shape, strides, format from pybind11; type: PrimitiveType)_: N-dimensional array of a fixed-width NumPy type. This is usable in C++ or Python, since the _shape, strides, format_ are simply `std::vector<ssize_t>` and `std::string`.
-   * [RegularArray](RegularArray.md) _(parameters: content, size; type: RegularType)_: fixed-size 
-   * [RegularArray](ListArray.md) _(parameters: starts, stops, content; type: ListType)_: 
-   * [RegularArray](ListOffsetArray.md) _(parameters: offsets, content; type: ListType)_: 
-   * [RegularArray](RecordArray.md) _(parameters: contents, optional field name map, length; type: RecordType)_: 
-   * (TODO) [RegularArray](ByteMaskedArray.md) _(parameters: mask, content; type: OptionType)_: 
-   * (TODO) [RegularArray](BitMaskedArray.md) _(parameters: mask, content, length; type: OptionType)_: 
-   * (TODO) [RegularArray](UnmaskedArray.md) _(parameters: content; type: OptionType)_: 
-   * (TODO) [RegularArray](IndexedArray.md) _(parameters: index, content; type: OptionType)_: 
-   * (TODO) [RegularArray](UnionArray.md) _(parameters: tags, offsets, contents; type: UnionType)_: 
-   * (TODO) [RegularArray](SparseUnionArray.md) _(parameters: tags, content; type: content's)_: 
-   * (TODO) [RegularArray](RedirectArray.md) _(parameters: weak ref to content; type: content's)_: 
-   * (TODO) [RegularArray](SlicedArray.md) _(parameters: index, content; type: content's)_: 
-   * (TODO) [RegularArray](SparseArray.md) _(parameters: index, content, length; type: content's)_: 
-   * (TODO) [RegularArray](ChunkedArray.md) _(parameters: offsets, chunks; type: UnionType)_: 
-   * (TODO) [RegularArray](RegularChunkedArray.md) _(parameters: chunks, size; type: UnionType)_: 
-   * (TODO) [RegularArray](VirtualArray.md) _(parameters: Python function, args, kwargs, cache, persistentkey, layout, type, nbytes; type: type)_: 
-   * [RegularArray](EmptyArray.md) _(no parameters; type: UnknownType)_: 
+   * [NumpyArray](NumpyArray.md) _(parameters: shape, strides, format from pybind11; type: PrimitiveType)_: N-dimensional array of a fixed-width NumPy type. This is usable in C++ or Python, since the _shape, strides, format_ are simply `std::vector<ssize_t>` and `std::string`. Same as [Arrow's Primitive](https://arrow.apache.org/docs/format/Columnar.html#fixed-size-primitive-layout).
+   * [RegularArray](RegularArray.md) _(parameters: content, size; type: RegularType)_: array of fixed-size subarrays. Same as [Arrow's FixedSizeList](https://arrow.apache.org/docs/format/Columnar.html#fixed-size-list-layout).
+   * [ListArray](ListArray.md) _(parameters: starts, stops, content; type: ListType)_: array of variable-size subarrays, with subarrays specified by _starts_ and _stops_.
+   * [ListOffsetArray](ListOffsetArray.md) _(parameters: offsets, content; type: ListType)_: array of variable-sized subarrays, with subarrays specified by _offsets_. Same as [Arrow's List](https://arrow.apache.org/docs/format/Columnar.html#variable-size-list-layout).
+   * [RecordArray](RecordArray.md) _(parameters: contents, optional field name map, length; type: RecordType)_: array of record objects (may be named or unnamed tuples). Same as [Arrow's Struct](https://arrow.apache.org/docs/format/Columnar.html#struct-layout).
+   * (TODO) [ByteMaskedArray](ByteMaskedArray.md) _(parameters: mask, content, maskedwhen; type: OptionType)_: array of potentially missing/`None` values, indicated by boolean bytes.
+   * (TODO) [BitMaskedArray](BitMaskedArray.md) _(parameters: mask, content, length, maskedwhen, lsborder; type: OptionType)_: array of potentially missing/`None` values, indicated by bits.
+   * (TODO) [UnmaskedArray](UnmaskedArray.md) _(parameters: content; type: OptionType)_: formally `OptionType`, but actually all values are not missing/`None`.
+   * (TODO) [IndexedArray](IndexedArray.md) _(parameters: index, content; type: OptionType)_: array of elements permuted/filtered/duplicated by _index_. Any negative values in _index_ correspond to missing/`None`.
+   * (TODO) [SlicedArray](SlicedArray.md) _(parameters: index, content; type: content's)_: array of elements permuted/filtered/duplicated by _index_ representing a lazily applied slice (no missing/`None`).
+   * (TODO) [UnionArray](UnionArray.md) _(parameters: tags, offsets, contents; type: UnionType)_: array of elements from several _contents_, specified by _tags_, whose locations are determined by _offsets_. Same as [Arrow's DenseUnion](https://arrow.apache.org/docs/format/Columnar.html#dense-union).
+   * (TODO) [SparseUnionArray](SparseUnionArray.md) _(parameters: tags, content; type: content's)_: array of elements from several _contents_, specified by _tags_, with unreachable elements in non-tagged arrays. Same as [Arrow's SparseUnion](https://arrow.apache.org/docs/format/Columnar.html#sparse-union).
+   * (TODO) [RedirectArray](RedirectArray.md) _(parameters: weak ref to content; type: content's)_: cross-reference to an array elsewhere in the structure, possibly a parent of this one (cyclic reference).
+   * (TODO) [SparseArray](SparseArray.md) _(parameters: index, content, length; type: content's)_: COO-style sparse array with _log(N)_ lookup for very large values.
+   * (TODO) [ChunkedArray](ChunkedArray.md) _(parameters: offsets, chunks; type: UnionType)_: logical array described by discontiguous chunks.
+   * (TODO) [RegularChunkedArray](RegularChunkedArray.md) _(parameters: chunks, size; type: UnionType)_: logical array described by discontiguous chunks of equal size (except possibly the last).
+   * (TODO) [VirtualArray](VirtualArray.md) _(parameters: Python function, args, kwargs, cache, persistentkey, layout, type, nbytes; type: type)_: Python-only array that is generated on demand and possibly cached.
+   * [EmptyArray](EmptyArray.md) _(no parameters; type: UnknownType)_: array of zero length that may have any type. Created by `FillableArray` if no data exist to disambiguate the type.
