@@ -8,7 +8,7 @@ Array of variable-size subarrays, with subarrays specified by _starts_ and _stop
 
 ## Details
 
-This is a generalization of [ListOffsetArray](ListOffsetArray.md) which allows subarrays to correspond to discontiguous, out-of-order, and even overlapping `content`. It exists to allow complex slicing of `ListType` data without having to rewrite the _content_.
+This is a generalization of [ListOffsetArray](ListOffsetArray.md) which allows subarrays to correspond to discontiguous, out-of-order, and even overlapping `content`. It is easy for some _content_ values to be unreachable. ListArray exists to allow complex slicing of `ListType` data without having to rewrite the _content_.
 
 The length of the ListArray is given by `len(starts)`.
 
