@@ -1,6 +1,6 @@
 # ListOffsetArray (ListType)
 
-   * _offsets_ (`Index`)
+   * _offsets_ (`Index32`, `IndexU32`, or `Index64`)
    * _content_ (`Content`)
 
 Array of variable-sized subarrays, with subarrays specified by _offsets_. Same as [Arrow's List](https://arrow.apache.org/docs/format/Columnar.html#variable-size-list-layout).
