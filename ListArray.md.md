@@ -1,7 +1,7 @@
 # ListArray (ListType)
 
-   * _starts_ (`Index`)
-   * _stops_ (`Index`)
+   * _starts_ (`Index32`, `IndexU32`, or `Index64`)
+   * _stops_ (`Index32`, `IndexU32`, or `Index64`, but same as _starts_)
    * _content_ (`Content`)
 
 Array of variable-size subarrays, with subarrays specified by _starts_ and _stops_.
