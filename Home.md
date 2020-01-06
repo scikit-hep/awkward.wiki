@@ -40,3 +40,27 @@ High-level classes (Python `awkward1.Array` or `awkward1.Record`) only have `Arr
    * (TODO) [RegularChunkedArray](RegularChunkedArray.md) _(parameters: chunks, size; type: UnionType)_: logical array described by discontiguous chunks of equal size (except possibly the last).
    * (TODO) [VirtualArray](VirtualArray.md) _(parameters: Python function, args, kwargs, cache, persistentkey, layout, type, nbytes; type: type)_: Python-only array that is generated on demand and possibly cached.
    * [EmptyArray](EmptyArray.md) _(no parameters; type: UnknownType)_: array of zero length that may have any type. Created by `FillableArray` if no data exist to disambiguate the type.
+
+## Type and Content parameters
+
+The `parameters` string → JSON map has the same meaning on all `Type` and `Content` classes. Special keys in this map (like `"__class__"` and `"__str__"`) are recognized and used by C++ and Python. All parameters of a `Content` passes to `Type` and vice-versa when generating arrays from types or types from arrays.
+
+## FillableArray internal classes
+
+A `FillableArray` object generates arrays and their structure from the order in which the following methods are called:
+
+   * `null()` appends a missing/`None` value.
+   * `boolean(x)` appends `True` or `False`.
+   * `integer(x)` appends an integer.
+   * `real(x)` appends a floating-point number, converting previous integers to floating-point if necessary.
+   * `bytestring(str)` appends an unencoded bytestring.
+   * `string(str)` appends a UTF8-encoded string.
+   * `beginlist()` begins a variable-size list.
+   * `endlist()` ends a variable-size list.
+   * `begintuple(numfields)` begins a tuple (`Record` with unnamed fields) with `numfields` fields.
+   * `index(i)` sets the pointer to tuple index `i`.
+   * `endtuple()` ends a tuple.
+   * `beginrecord(optional name)` begins a record (`Record` with named fields); if a `name` is given, it disambiguates records in a union.
+   * `field(key)` sets the pointer to record field `key`.
+   * `endrecord()` ends a record.
+
