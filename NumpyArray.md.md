@@ -1,8 +1,8 @@
 # NumpyArray (PrimitiveType)
 
-   * shape (`std::vector<ssize_t>`) from pybind11
-   * strides (`std::vector<ssize_t>`) from pybind11
-   * format (`std::string`) from pybind11
+   * _shape_ (`std::vector<ssize_t>`) from pybind11
+   * _strides_ (`std::vector<ssize_t>`) from pybind11
+   * _format_ (`std::string`) from pybind11
 
 N-dimensional array of a fixed-width NumPy type. This is usable in C++ or Python, since the _shape, strides, format_ are simply `std::vector<ssize_t>` and `std::string`. Same as [Arrow's Primitive](https://arrow.apache.org/docs/format/Columnar.html#fixed-size-primitive-layout).
 
