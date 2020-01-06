@@ -37,7 +37,7 @@ High-level classes (Python `awkward1.Array` or `awkward1.Record`) only have `Arr
    * (TODO) [SparseUnionArray](SparseUnionArray.md) _(parameters: tags, content; type: content's)_: array of elements from several _contents_, specified by _tags_, with unreachable elements in non-tagged arrays. Same as [Arrow's SparseUnion](https://arrow.apache.org/docs/format/Columnar.html#sparse-union).
    * (TODO) [RedirectArray](RedirectArray.md) _(parameters: weak ref to content; type: content's)_: cross-reference to an array elsewhere in the structure, possibly a parent of this one (cyclic reference).
    * (TODO) [SparseArray](SparseArray.md) _(parameters: index, content, length; type: content's)_: COO-style sparse array with _O(log(N))_ lookup for very large values.
-   * (TODO) [ChunkedArray](ChunkedArray.md) _(parameters: offsets, chunks; type: UnionType)_: logical array described by discontiguous chunks.
+   * (TODO) [ChunkedArray](ChunkedArray.md) _(parameters: stops, chunks; type: UnionType)_: logical array described by discontiguous chunks.
    * (TODO) [RegularChunkedArray](RegularChunkedArray.md) _(parameters: chunks, size; type: UnionType)_: logical array described by discontiguous chunks of equal size (except possibly the last).
    * (TODO) [VirtualArray](VirtualArray.md) _(parameters: Python function, args, kwargs, cache, persistentkey, layout, type, nbytes; type: type)_: Python-only array that is generated on demand and possibly cached.
    * [EmptyArray](EmptyArray.md) _(no parameters; type: UnknownType)_: array of zero length that may have any type. Created by `FillableArray` if no data exist to disambiguate the type.
