@@ -21,3 +21,5 @@ The length of the ByteMaskedArray is _length_.
 The length of the _content_ must be greater than or equal to _length_, though the usual case is that it is equal.
 
 The length of _mask_ must be greater than or equal to `ceil(length / 8.0)`. Unused bits in the last byte are ignored.
+
+Any _content_ elements corresponding to missing/`None` are unreachable.
