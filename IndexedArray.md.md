@@ -7,7 +7,7 @@ Array of elements permuted/filtered/duplicated by _index_. Any negative values i
 
 ## Details
 
-This has many uses: emulating Arrow's dictionary encoding, referencing subsets of another collection (with [RedirectArray](RedirectArray.md)), and representing OptionTyped data without unreachable elements.
+This has many uses: emulating Arrow's dictionary encoding, referencing subsets of another collection (with [RedirectArray](RedirectArray.md)), and representing OptionTyped data without unreachable elements. Unlike [SlicedArray](SlicedArray.md), IndexedArray does not represent a lazy slice: slices pass through to its _content_.
 
 The length of the IndexedArray is `len(index)`.
 
