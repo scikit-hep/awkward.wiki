@@ -17,3 +17,5 @@ If _maskedwhen_ is `False`, `mask[i] == False` indicates that `content[i]` is mi
 The length of the ByteMaskedArray is `len(mask)`.
 
 The length of the _content_ must be greater than or equal to the length of the _mask_, though the usual case is that the two have equal lengths.
+
+Any _content_ elements corresponding to missing/`None` are unreachable.
