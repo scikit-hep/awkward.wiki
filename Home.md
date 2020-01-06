@@ -30,7 +30,7 @@ High-level classes (Python `awkward1.Array` or `awkward1.Record`) only have `Arr
    * (TODO) [ByteMaskedArray](ByteMaskedArray.md) _(parameters: mask, content, maskedwhen; type: OptionType)_: array of potentially missing/`None` values, indicated by boolean bytes.
    * (TODO) [BitMaskedArray](BitMaskedArray.md) _(parameters: mask, content, length, maskedwhen, lsborder; type: OptionType)_: array of potentially missing/`None` values, indicated by bits.
    * (TODO) [UnmaskedArray](UnmaskedArray.md) _(parameters: content; type: OptionType)_: formally `OptionType`, but actually all values are not missing/`None`.
-   * (TODO) [IndexedArray](IndexedArray.md) _(parameters: index, content; type: OptionType)_: array of elements permuted/filtered/duplicated by _index_. Negative values in _index_ are not allowed.
+   * (TODO) [IndexedArray](IndexedArray.md) _(parameters: index, content; type: content's)_: array of elements permuted/filtered/duplicated by _index_. Negative values in _index_ are not allowed.
    * (TODO) [IndexedOptionArray](IndexedOptionArray.md) _(parameters: index, content; type: OptionType)_: array of elements permuted/filtered/duplicated by _index_. Any negative values in _index_ correspond to missing/`None`.
    * (TODO) [SlicedArray](SlicedArray.md) _(parameters: index, content; type: content's)_: array of elements permuted/filtered/duplicated by _index_ representing a lazily applied slice (no missing/`None`).
    * (TODO) [UnionArray](UnionArray.md) _(parameters: tags, offsets, contents; type: UnionType)_: array of elements from several _contents_, specified by _tags_, whose locations are determined by _offsets_. Same as [Arrow's DenseUnion](https://arrow.apache.org/docs/format/Columnar.html#dense-union).
