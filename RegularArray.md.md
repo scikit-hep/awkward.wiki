@@ -1,7 +1,7 @@
 # RegularArray (RegularType)
 
-   * content (`Content`)
-   * size (`int64_t`, greater than zero)
+   * _content_ (`Content`)
+   * _size_ (`int64_t`, greater than zero)
 
 Array of fixed-size subarrays. Same as [Arrow's FixedSizeList](https://arrow.apache.org/docs/format/Columnar.html#fixed-size-list-layout).
 
