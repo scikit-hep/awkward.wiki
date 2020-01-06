@@ -7,7 +7,7 @@ Array of elements permuted/filtered/duplicated by _index_ representing a lazily 
 
 ## Details
 
-Unlike [IndexedArray](IndexedArray.md), SlicedArray only represents a lazy slice. Its `getitem` is defined to accumulate slices at its level, usually to avoid triggering materialization of nested [VirtualArrays](VirtualArray.md).
+Unlike [IndexedArray](IndexedArray.md) and [IndexedOptionArray](IndexedOptionArray.md), SlicedArray only represents a lazy slice. Its `getitem` is defined to accumulate slices at its level, usually to avoid triggering materialization of nested [VirtualArrays](VirtualArray.md).
 
 The length of the SlicedArray is `len(index)`.
 
