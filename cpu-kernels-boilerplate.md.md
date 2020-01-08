@@ -185,4 +185,4 @@ The implementation of the function itself is 7 lines long. The rest just provide
 
 This is a function implemented in a template, specialized to three different names to export as pure C functions from `libawkward-cpu-kernels.so`, and then collected in another templated function in `util::` to simplify its use in C++. Numba sees the three functions separately and picks one with compile-time Python code.
 
-Going through the pure C interface is like the eye of a needle, introducing the need for boilerplate on both ends, but it allows our implementation to be accessible in more languages than just C++. At the moment, it's a cost that we're paying to get a desired functionality, although it is regular enough that it could be automated in the future.
+Going through the pure C interface is a readability bottleneck, introducing the need for boilerplate on both ends, but it allows our implementation to be accessible in more languages than just C++. At the moment, it's a cost that we're paying to get a desired functionality, although it is regular enough that it could be automated in the future.
