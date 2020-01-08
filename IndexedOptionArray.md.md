@@ -7,7 +7,7 @@ Array of elements permuted/filtered/duplicated by _index_. Any negative values i
 
 ## Details
 
-Unlike [IndexedArray](IndexedArray.md), IndexedOptionArray represents its content's data _or_ missing/`None`. Unlike [SlicedArray](SlicedArray.md), IndexedOptionArray does not represent a lazy slice: slices pass through to its _content_.
+Unlike [IndexedArray](IndexedArray.md), IndexedOptionArray represents its content's data _or_ missing/`None`.
 
 The length of the IndexedArray is `len(index)`.
 
