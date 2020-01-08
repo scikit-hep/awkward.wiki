@@ -1,14 +1,12 @@
 # SlicedArray (content's type)
 
-   * _index_ (`Index32`, `IndexU32`, or `Index64`)
    * _content_ (`Content`)
+   * _slice_ (`int64_t start, stop, step`)
 
-Array of elements permuted/filtered/duplicated by _index_ representing a lazily applied slice (no missing/`None`).
+Array of elements viewed through a lazy slice; becomes `IndexedArray` when sliced with advanced indexing.
 
 ## Details
 
-Unlike [IndexedArray](IndexedArray.md) and [IndexedOptionArray](IndexedOptionArray.md), SlicedArray only represents a lazy slice. Its `getitem` is defined to accumulate slices at its level, usually to avoid triggering materialization of nested [VirtualArrays](VirtualArray.md).
+Unlike [IndexedArray](IndexedArray.md) and [IndexedOptionArray](IndexedOptionArray.md), SlicedArray only represents lazy basic indexing (slice objects). Its `getitem` is defined to accumulate slices at its level, usually to avoid triggering materialization of nested [VirtualArrays](VirtualArray.md).
 
-The length of the SlicedArray is `len(index)`.
-
-All _index_ values must be non-negative and less than `len(content)`.
+The length of the SlicedArray is computed from _start_, _stop_, _step_ and `len(content)`.
