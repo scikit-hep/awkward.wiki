@@ -1,4 +1,4 @@
-# Collecting thoughts on a "migrating from Awkward 0" cheat sheet/migration guide
+# Collecting thoughts on a "Awkward 0 → Awkward 1" cheat sheet/migration guide
 
 Everyone is welcome to contribute!
 
