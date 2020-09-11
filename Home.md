@@ -1,3 +1,5 @@
-#  Things to note in the Awkward 0 → Awkward 1 upgrade guide/cheat sheet
+# Collecting thoughts on a "migrating from Awkward 0" cheat sheet/tutorial
+
+Everyone is welcome to contribute!
 
 (I'll write that documentation, but anything you want to make sure gets into such a page, dump it here!)
