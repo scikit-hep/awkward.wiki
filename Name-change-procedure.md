@@ -11,7 +11,7 @@ The Awkward/Uproot name migration has started: a _copy_ of the old packages, `up
    * Travis and AppVeyor automation has been removed (rather than updating the YAML). I'm hoping the updates to these libraries are infrequent enough that they can be handled manually. They have been for most of this year.
    * I don't see any reason to put `uproot3` and `awkward0` on conda-forge.
 
-### What will happen next week:
+### What will happen next week (Nov 30 or Dec 1):
 
    * We'll try to close up ongoing PRs to `uproot4` and `awkward1`, then change names internally to `uproot` and `awkward`. Many lines will change.
    * The setup.py of these two libraries will be changed to point to the PyPI `uproot` and `awkward` packages and they'll be populated with versions `uproot==4.0.0rc1` and `awkward=1.0.0rc1`.
