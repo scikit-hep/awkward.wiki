@@ -1148,13 +1148,93 @@ Since input buffers are untyped, absolute and relative positions are expressed i
 
 ### Output declaration
 
+Output buffers are declared like input buffers, but with a type.
+
+Whereas inputs must be provided as an argument to the `run(input)` and `begin(input)` methods, the outputs are produced by the ForthMachine and can be retrieved through `__getitem__`.
+
+```python
+>>> vm = ForthMachine32("output x float64")
+>>> vm.begin()
+>>> vm["x"]
+<NumpyArray format="d" shape="0" data="" at="0x58cd8651b720"/>
+```
+
 #### Output types
+
+The following are allowed output buffer types:
+
+   * `bool`: 1-byte booleans;
+   * `int8`: 1-byte signed integers;
+   * `int16`: 2-byte signed integers;
+   * `int32`: 4-byte signed integers;
+   * `int64`: 8-byte signed integers;
+   * `uint8`: 1-byte unsigned integers;
+   * `uint16`: 2-byte unsigned integers;
+   * `uint32`: 4-byte unsigned integers;
+   * `uint64`: 8-byte unsigned integers;
+   * `float32`: 4-byte floating-point numbers;
+   * `float64`: 8-byte floating-point numbers.
 
 ### Output write
 
+In some cases, outputs can be directly written from the inputs (see above). This is the fastest case. If the data need manipulation before they can be written, they have to come from the stack; the word for that is `<- stack`.
+
+```python
+>>> vm = ForthMachine32("""
+... output x int32
+... 
+... 1 2 3 4
+... x <- stack
+... x <- stack
+... x <- stack
+... x <- stack
+... """)
+>>> vm.run()
+>>> vm["x"]
+<NumpyArray format="i" shape="4" data="4 3 2 1" at="0x58cd86526ea0"/>
+```
+
 ### Output len
 
+If an output name is followed by `len`, it pushes the _current_ length of the output onto the stack. This length is measured in the number of items, not the number of bytes.
+
+```python
+>>> vm = ForthMachine32("""
+... output x int32
+... 
+... x len
+... 10 0 do
+...   123 x <- stack
+... loop
+... x len
+... """)
+>>> vm.run()
+>>> vm.stack
+[0, 10]
+```
+
 ### Output rewind
+
+If an output name is followed by `rewind`, it pops a positive value off the stack and moves that many items backward, effectively erasing written data.
+
+```python
+>>> vm = ForthMachine32("""
+... output x int32
+... 
+... x len
+... 10 0 do
+...   123 x <- stack
+... loop
+... x len
+... 3 x rewind
+... x len
+... """)
+>>> vm.run()
+>>> vm["x"]
+<NumpyArray format="i" shape="7" data="123 123 123 123 123 123 123" at="0x58cd8653f750"/>
+>>> vm.stack
+[0, 10, 7]
+```
 
 ## Documentation of built-in words for control flow
 
