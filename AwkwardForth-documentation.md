@@ -47,7 +47,212 @@ A ForthMachine has 3 states: "not ready," "paused," and "done." There are 6 meth
    * `step()`: executes only one instruction, starting from a "pause" state, ending in a "pause" or "done" state, depending on whether the last instruction in the main code is reached. This only exists for debugging: normal pausing and resuming should be done with `pause` words and `resume()` calls.
    * `reset()`: resets the state of the machine and (unlike all of the above), clears the stack, all variables, and detaches the input and output buffers (which might be significant for cleaning up memory use).
 
+Here are some examples of controlling the execution state of a ForthMachine.
 
+Stepping through a program (for debugging only):
+
+```python
+>>> vm = ForthMachine32("3 5 +")
+>>> vm.begin()
+>>> vm.stack
+[]
+>>> vm.step()
+>>> vm.stack
+[3]
+>>> vm.step()
+>>> vm.stack
+[3, 5]
+>>> vm.step()
+>>> vm.stack
+[8]
+```
+
+Pausing and resuming execution:
+
+```python
+>>> vm = ForthMachine32("1 2 pause 3 4")
+>>> vm.run()
+>>> vm.stack
+[1, 2]
+>>> vm.run()
+>>> vm.stack
+[1, 2]
+>>> vm.resume()
+>>> vm.stack
+[1, 2, 3, 4]
+```
+
+Halting execution:
+
+```python
+>>> vm = ForthMachine32("1 2 halt 3 4")
+>>> vm.run()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: 'user halt' in AwkwardForth runtime: user-defined error or stopping condition
+>>> vm.stack
+[1, 2]
+>>> vm.run(raise_user_halt=False)
+'user halt'
+>>> vm.stack
+[1, 2]
+>>> vm.resume()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: 'not ready' in AwkwardForth runtime: call 'begin' before 'step' or 'resume' (note: check 'is_ready')
+```
+
+Calling a user-defined word:
+
+```python
+>>> vm = ForthMachine32(": callme 1 2 3 4 ;")
+>>> vm.call("callme")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: 'not ready' in AwkwardForth runtime: call 'begin' before 'step' or 'resume' (note: check 'is_ready')
+>>> vm.run()
+>>> vm.stack
+[]
+>>> vm.call("callme")
+>>> vm.stack
+[1, 2, 3, 4]
+```
+
+Interaction between `pause` and calling a user-defined word:
+
+```python
+>>> vm = ForthMachine32(": callme 123 pause 321 ; 1 2 pause 3 4")
+>>> vm.run()
+>>> vm.stack
+[1, 2]
+>>> vm.call("callme")
+>>> vm.stack
+[1, 2, 123]
+>>> vm.resume()
+>>> vm.stack
+[1, 2, 123, 321]
+>>> vm.resume()
+>>> vm.stack
+[1, 2, 123, 321, 3, 4]
+```
+
+Manipulating the stack outside of a program:
+
+```python
+>>> vm = ForthMachine32("if 123 else 321 then")
+>>> vm.begin()
+>>> vm.stack
+[]
+>>> vm.stack_push(-1)    # true
+>>> vm.stack
+[-1]
+>>> vm.resume()          # if pops the value and runs the first branch
+>>> vm.stack
+[123]
+>>> vm.begin()
+>>> vm.stack
+[]
+>>> vm.stack_push(0)     # false
+>>> vm.stack
+[0]
+>>> vm.resume()          # if pops the value and runs the second branch
+>>> vm.stack
+[321]
+```
+
+AwkwardForth can also have (global, scalar) variables, (global, untyped) inputs, and (global, typed) outputs. (The language has no nested scopes.) Here is an example of a ForthMachine with a variable:
+
+```python
+>>> vm = ForthMachine32("variable x    10 x !")
+>>> vm["x"]
+0
+>>> vm.run()
+>>> vm["x"]
+10
+```
+
+Here is an example of a ForthMachine with an input (`i->` reads data as a 4-byte integer and moves the position 4 bytes):
+
+```python
+>>> import numpy as np
+>>> vm = ForthMachine32("input x    x i-> stack")
+>>> vm.run({"x": np.array([3, 2, 1], np.int32)})
+>>> vm.stack
+[3]
+>>> vm.input_position("x")
+4
+```
+
+Here is an example of a ForthMachine with an output (`<-` writes data from the stack, converting it to the output type, if necessary):
+
+```python
+>>> vm = ForthMachine32("output x int32    999    x <- stack")
+>>> vm.begin()
+>>> vm.step()
+>>> vm.stack
+[999]
+>>> vm["x"]
+<NumpyArray format="i" shape="0" data="" at="0x58c8c85d11c0"/>
+>>> vm.step()
+>>> vm.stack
+[]
+>>> vm["x"]
+<NumpyArray format="i" shape="1" data="999" at="0x58c8c85d11c0"/>
+```
+
+A ForthMachine can have an arbitrary number of variables, inputs, and outputs, and an arbitrary number of user-defined words, with index orders defined by the order of declaration (relevant for fast C++ access).
+
+AwkwardForth has no floating-point operations at all. (If we need to add one, it would be a separate floating-point stack, which is the typical way Forth implementations handle floating-point calculations, if at all.)
+
+The bytecode instructions for an AwkwardForth program are a ListOffsetArray of 32-bit integers, which can be inspected and decompiled.
+
+```python
+>>> import awkward as ak
+>>> vm = ForthMachine32("if 123 else 321 then")
+>>> vm.bytecodes
+<ListOffsetArray64>
+    <offsets><Index64 i="[0 3 5 7]" offset="0" length="4" at="0x58c8c859ef00"/></offsets>
+    <content><NumpyArray format="i" shape="7" data="4 60 61 0 123 0 321" at="0x58c8c84c9310"/></content>
+</ListOffsetArray64>
+>>> ak.Array(vm.bytecodes)
+<Array [[4, 60, 61], [0, 123], [0, 321]] type='3 * var * int32'>
+>>> print(vm.decompiled)
+if
+  123
+else
+  321
+then
+```
+
+You can also get the current position in the bytecode (the position of the next instruction to be run) and a decompiled string of that instruction.
+
+```python
+>>> vm = ForthMachine32("1 2 pause 3 4")
+>>> # Literal integers in the source code are two-bytecode instructions (0 followed by the number).
+>>> ak.Array(vm.bytecodes)
+<Array [[0, 1, 0, 2, 2, 0, 3, 0, 4]] type='1 * var * int32'>
+>>> vm.current_bytecode_position
+-1
+>>> vm.begin()
+>>> vm.current_bytecode_position
+0
+>>> vm.current_instruction
+'1'
+>>> vm.resume()
+>>> vm.current_bytecode_position
+5
+>>> vm.current_instruction
+'3'
+>>> vm.resume()
+>>> vm.current_bytecode_position
+-1
+>>> vm.current_instruction
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: 'is done' in AwkwardForth runtime: reached the end of the program; call 'begin' to 'step' again (note: check 'is_done')
+
+(https://github.com/scikit-hep/awkward-1.0/blob/1.0.2/src/libawkward/forth/ForthMachine.cpp#L1302)
+```
 
 ## Documentation of standard words
 
