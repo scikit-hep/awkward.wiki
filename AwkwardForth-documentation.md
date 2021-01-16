@@ -1030,12 +1030,84 @@ but the second is faster because it involves two Forth instructions and one `mem
 
 #### Type codes
 
-Inputs are untyped; their interpretation depends on the sequence of 
+Inputs are untyped; their interpretation depends on the sequence of Forth commands. The letter immediately preceding the "`->`" specifies this interpretation—those letters were taken from [Python's struct module](https://docs.python.org/3/library/struct.html#format-characters). The format-letters recognized by AwkwardForth are:
 
+   * `?` for `bool`: 1 byte, false if exactly zero, true if nonzero;
+   * `b` for `int8`: 1-byte signed integer;
+   * `h` for `int16`: 2-byte signed integer;
+   * `i` for `int32`: 4-byte signed integer;
+   * `q` for `int64`: 8-byte signed integer;
+   * `n` for platform-dependent `ssize_t`: 4 or 8 bytes, signed integer;
+   * `B` for `int8`: 1-byte unsigned integer;
+   * `H` for `int16`: 2-byte unsigned integer;
+   * `I` for `int32`: 4-byte unsigned integer;
+   * `Q` for `int64`: 8-byte unsigned integer;
+   * `N` for platform-dependent `ssize_t`: 4 or 8 bytes, unsigned integer;
+   * `f` for `float32`: 4-byte floating-point number;
+   * `d` for `float64`: 8-byte floating-point number.
 
+Since each read increments the input position, the choice of format also affects the resulting position in the file.
 
+Here is an example of reading `int32` values as though they were `int16`:
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... 
+... 10 0 do
+...   x h-> stack
+... loop
+... """)
+>>> vm.run({"x": np.arange(5, dtype=np.int32)})
+>>> vm.stack
+[0, 0, 1, 0, 2, 0, 3, 0, 4, 0]
+```
+
+Here is the same thing with an `int32` output. They are still interpreted as `int16` because the read command is `h->`, even though they are then converted to a `int32` output.
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... output y int32
+... 
+... 10 0 do
+...   x h-> y
+... loop
+... """)
+>>> vm.run({"x": np.arange(5, dtype=np.int32)})
+>>> vm["y"]
+<NumpyArray format="i" shape="10" data="0 0 1 0 2 0 3 0 4 0" at="0x58cd86532dd0"/>
+```
 
 #### Big-endian vs little-endian
+
+The formatters in the previous section all assume the data are little-endian (regardless of the architecture for which Awkward Array is compiled). To read big-endian values, the formatter must be preceded by a "`!`".
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... 
+... 10 0 do
+...   x !i-> stack
+... loop
+... """)
+>>> vm.run({"x": np.arange(10, dtype=np.int32)})
+>>> vm.stack
+[0, 16777216, 33554432, 50331648, 67108864, 83886080, 100663296, 117440512, 134217728, 150994944]
+```
+
+The two modifiers, "`#`" and "`!`", must be in order: "`#`" first.
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... 
+... 10 x #!i-> stack
+... """)
+>>> vm.run({"x": np.arange(10, dtype=np.int32)})
+>>> vm.stack
+[0, 16777216, 33554432, 50331648, 67108864, 83886080, 100663296, 117440512, 134217728, 150994944]
+```
 
 ### Input len
 
