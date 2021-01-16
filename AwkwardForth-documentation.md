@@ -1109,11 +1109,33 @@ The two modifiers, "`#`" and "`!`", must be in order: "`#`" first.
 [0, 16777216, 33554432, 50331648, 67108864, 83886080, 100663296, 117440512, 134217728, 150994944]
 ```
 
-### Input len
+### Input len, pos, end
 
-### Input pos
+The following words can be written after an input name to push information about the input onto the stack:
 
-### Input end
+   * `len`: length of the input (does not change);
+   * `pos`: position in the input (changes with every read, `seek`, and `skip`);
+   * `end`: true (`-1`) if the position is at the end of the input buffer; false (`0`) otherwise.
+
+Since input buffers are untyped, lengths and positions are expressed in number of bytes.
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... 
+... 10 0 do
+...   x i-> stack
+...   drop
+... loop
+... 
+... x len
+... x pos
+... x end
+... """)
+>>> vm.run({"x": np.arange(10, dtype=np.int32)})
+>>> vm.stack
+[40, 40, -1]
+```
 
 ### Input seek
 
