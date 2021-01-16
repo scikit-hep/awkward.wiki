@@ -406,6 +406,8 @@ Note that this `current_bytecode_position` refers to the absolute position in `b
 
 ### Output declaration
 
+#### Output types
+
 ### Output write
 
 ### Output len
