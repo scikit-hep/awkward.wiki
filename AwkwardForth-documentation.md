@@ -381,9 +381,43 @@ AwkwardForth functions can call themselves for recursion, but the standard defin
 
 In this example, the word `recurse` could be replaced with `fibonacci`.
 
-### if .. then
+### [if .. then](https://forth-standard.org/standard/core/IF)
 
-### if .. else .. then
+The `if .. then` brackets a sequence of words, pops one value of the stack, does nothing if that value is exactly `0`, and does the bracketed words if it is non-zero. Conventionally, `-1` is used as "true" because it is the bitwise inversion of `0` (in [two's complement arithmetic](https://en.wikipedia.org/wiki/Two%27s_complement)).
+
+Note that the word "`then`" acts as a _terminator_ of the code branch: it comes _after_ the code to run if the predicate is true. This is just a weird rule to remember.
+
+```python
+>>> vm = ForthMachine32("if 1 2 3 4 then")
+>>> vm.begin()
+>>> vm.stack_push(0)
+>>> vm.resume()
+>>> vm.stack
+[]
+>>> vm.begin()
+>>> vm.stack_push(-1)
+>>> vm.resume()
+>>> vm.stack
+[1, 2, 3, 4]
+```
+
+### [if .. else .. then](https://forth-standard.org/standard/core/ELSE)
+
+The `if .. else .. then` brackets two sets of words, pops one value off the stack, does the first if that value is non-zero and the second if that value is zero.
+
+```python
+>>> vm = ForthMachine32("if 123 else 321 then")
+>>> vm.begin()
+>>> vm.stack_push(0)
+>>> vm.resume()
+>>> vm.stack
+[321]
+>>> vm.begin()
+>>> vm.stack_push(-1)
+>>> vm.resume()
+>>> vm.stack
+[123]
+```
 
 ### do .. loop
 
