@@ -278,7 +278,45 @@ Note that this `current_bytecode_position` refers to the absolute position in `b
 
 ## Documentation of standard words
 
+### Comments
+
+Standard Forth has two types of comments: parentheses and backslash-to-end-of-line.
+
+```python
+>>> vm = ForthMachine32("( This does nothing. )")
+>>> ak.Array(vm.bytecodes)
+<Array [[]] type='1 * var * int32'>
+>>> vm = ForthMachine32("1 2 ( comment ) 3 4")
+>>> vm.run()
+>>> vm.stack
+[1, 2, 3, 4]
+>>> vm = ForthMachine32("""
+... 1 2    \\ comment to end of line
+... 3 4    \\ 2 backslashes in Python quotes -> 1 backslash in string
+... """)
+>>> vm.run()
+>>> vm.stack
+[1, 2, 3, 4]
+```
+
+In both styles, you have to make sure that the "`(`", "`)`", and "`\`" characters are separated by a space; otherwise the tokenizer won't recognize them as distinct from another word. (That is, "`(comment)`" is not "`( comment )`".) Also, parentheses are closed by the first _balancing_ close-parenthesis.
+
+```python
+>>> vm = ForthMachine32("( outer ( inner ) still a comment )")
+>>> ak.Array(vm.bytecodes)
+<Array [[]] type='1 * var * int32'>
+```
+
 ### Literal integers
+
+Literal integers in the source code put an integer on the stack. AwkwardForth has no floating point types, so only `-?[0-9]+` are allowed, no `.` or `e`. If the number is prefixed by `0x`, then the number is parsed as hexidecimal, with `-?[0-9a-f]` allowed.
+
+```python
+>>> vm = ForthMachine32("1 2 -3 04 0xff")
+>>> vm.run()
+>>> vm.stack
+[1, 2, -3, 4, 255]
+```
 
 ### User defined words: : .. ;
 
