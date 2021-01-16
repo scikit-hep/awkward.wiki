@@ -733,6 +733,16 @@ The `/mod` operation does division and modulo in a single instruction. It pushes
 [1, 3]
 ```
 
+Division by zero is one of the possible error states for a ForthMachine.
+
+```python
+>>> vm = ForthMachine32("22 0 /")
+>>> vm.run()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: 'division by zero' in AwkwardForth runtime: tried to divide by zero
+```
+
 ### negate
 
 ### 1+
