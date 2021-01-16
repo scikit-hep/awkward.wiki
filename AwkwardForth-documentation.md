@@ -743,17 +743,52 @@ Traceback (most recent call last):
 ValueError: 'division by zero' in AwkwardForth runtime: tried to divide by zero
 ```
 
-### negate
+### [negate](https://forth-standard.org/standard/core/NEGATE), [1+](https://forth-standard.org/standard/core/OnePlus), [1-](https://forth-standard.org/standard/core/OneMinus), [abs](https://forth-standard.org/standard/core/ABS)
 
-### 1+
+Unary functions pop one value from the stack and push the result.
 
-### 1-
+```python
+>>> vm = ForthMachine32("12 negate")
+>>> vm.run()
+>>> vm.stack
+[-12]
+```
 
-### abs
+```python
+>>> vm = ForthMachine32("12 1+")
+>>> vm.run()
+>>> vm.stack
+[13]
+```
 
-### min
+```python
+>>> vm = ForthMachine32("12 1-")
+>>> vm.run()
+>>> vm.stack
+[11]
+```
 
-### max
+```python
+>>> vm = ForthMachine32("-12 abs")
+>>> vm.run()
+>>> vm.stack
+[12]
+```
+
+### [min](https://forth-standard.org/standard/core/MIN) and [max](https://forth-standard.org/standard/core/MAX)
+
+The `min` and `max` words pop two values from the stack and push one.
+
+```python
+>>> vm = ForthMachine32("3 5 min")
+>>> vm.run()
+>>> vm.stack
+[3]
+>>> vm = ForthMachine32("3 5 max")
+>>> vm.run()
+>>> vm.stack
+[5]
+```
 
 ### =
 
