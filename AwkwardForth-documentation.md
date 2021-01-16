@@ -286,15 +286,81 @@ Note that this `current_bytecode_position` refers to the absolute position in `b
 
 ### Performance counters
 
+As the ForthMachine executes code, it counts the number of instructions it encounters and the number of nanoseconds spent in the execution loop. This can be useful for quantifying algorithms.
 
+```python
+>>> vm = ForthMachine32("5 3 + 2 *")
+>>> vm.count_instructions, vm.count_nanoseconds
+(0, 0)
+>>> vm.run()
+>>> vm.count_instructions, vm.count_nanoseconds
+(5, 6739)
+>>> vm.run()
+>>> vm.count_instructions, vm.count_nanoseconds
+(10, 15233)
+>>> vm.run()
+>>> vm.count_instructions, vm.count_nanoseconds
+(15, 23751)
+>>> vm.run()
+>>> vm.count_instructions, vm.count_nanoseconds
+(20, 32512)
+>>> vm.count_reset()
+>>> vm.count_instructions, vm.count_nanoseconds
+(0, 0)
+```
 
+In performance studies, keep in mind that only large samples are meaningful, since modern processors streamline code as it runs (moving data/Forth instructions from RAM into CPU cache, predicting branches, pipelining hardware instructions, etc.).
 
+There are also counters for read instructions and write instructions.
 
+```python
+>>> vm = ForthMachine32("""
+... input x
+... output y float64
+... 
+... 10 0 do
+...   x d-> y
+... loop
+... """)
+>>> vm.run({"x": np.arange(10) * 1.1})
+>>> vm["y"]
+<NumpyArray format="d" shape="10" data="0 1.1 2.2 3.3 4.4 5.5 6.6 7.7 8.8 9.9" at="0x58cd85e9e340"/>
+>>> vm.count_reads, vm.count_writes
+(10, 10)
+>>> vm.run({"x": np.arange(10) * 1.1})
+>>> vm.count_reads, vm.count_writes
+(20, 20)
+```
 
+Note that multi-read/write instructions (described below) count as one because they are much faster than individual read/writes.
 
+```python
+>>> vm = ForthMachine32("""
+... input x
+... output y float64
+... 
+... 10 x #d-> y
+... """)
+>>> vm.run({"x": np.arange(10) * 1.1})
+>>> vm["y"]
+<NumpyArray format="d" shape="10" data="0 1.1 2.2 3.3 4.4 5.5 6.6 7.7 8.8 9.9" at="0x58cd85e9e340"/>
+>>> vm.count_reads, vm.count_writes
+(1, 1)
+>>> vm.run({"x": np.arange(10) * 1.1})
+>>> vm.count_reads, vm.count_writes
+(2, 2)
+```
 
+Also note that the execution `reset()` is independent of the performance-counter `count_reset()`. Resetting one does not reset the other.
 
-
+```python
+>>> vm.reset()
+>>> vm.count_instructions, vm.count_nanoseconds, vm.count_reads, vm.count_writes
+(4, 18769, 2, 2)
+>>> vm.count_reset()
+>>> vm.count_instructions, vm.count_nanoseconds, vm.count_reads, vm.count_writes
+(0, 0, 0, 0)
+```
 
 ## Documentation of standard words
 
