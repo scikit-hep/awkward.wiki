@@ -403,7 +403,7 @@ Note that the word "`then`" acts as a _terminator_ of the code branch: it comes 
 
 ### [if .. else .. then](https://forth-standard.org/standard/core/ELSE)
 
-The `if .. else .. then` brackets two sets of words, pops one value off the stack, does the first if that value is non-zero and the second if that value is zero.
+The `if .. else .. then` brackets two sequences of words, pops one value off the stack, does the first if that value is non-zero and the second if that value is zero.
 
 ```python
 >>> vm = ForthMachine32("if 123 else 321 then")
@@ -419,11 +419,112 @@ The `if .. else .. then` brackets two sets of words, pops one value off the stac
 [123]
 ```
 
-### do .. loop
+### [do .. loop](https://forth-standard.org/standard/core/DO)
 
-### do .. +loop
+The `do .. loop` brackets a sequence of words, pops two values off the stack, "stop" and "start," and repeats the bracketed sequence "stop minus start" times. Note that the top of the stack is the starting value and the second-to-top is the stopping value, so they read backward. Here are two examples:
 
-### i, j, and k
+```python
+>>> vm = ForthMachine32("""
+... 10 0 do
+...   123
+... loop
+... """)
+>>> vm.run()
+>>> vm.stack
+[123, 123, 123, 123, 123, 123, 123, 123, 123, 123]
+```
+
+As described below, `i` is the current state of the incrementing variable.
+
+```python
+>>> vm = ForthMachine32("""
+... 10 0 do
+...   i
+... loop
+... """)
+>>> vm.run()
+>>> vm.stack
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
+Although the "start" and "stop" values may be constants in the code, they are pulled from the stack, so they can be determined at runtime.
+
+### [do .. +loop](https://forth-standard.org/standard/core/PlusLOOP)
+
+The `do .. +loop` brackets a sequence of words, pops two values off the stack, "stop" and "start," and repeats the bracketed sequence. At the end of the bracketed sequence, another value is popped off the stack, "step", which indicates how much the incrementing variable changes in each step.
+
+```python
+>>> vm = ForthMachine32("""
+... 100 0 do
+...   i
+...   10
+... +loop
+... """)
+>>> vm.run()
+>>> vm.stack
+[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+```
+
+Like "start" and "stop," the "step" value is pulled from the stack, so it can be determined at runtime.
+
+```python
+>>> vm = ForthMachine32("""
+... 1000 1 do
+...   i
+...   dup 2 *
+... +loop
+... """)
+>>> vm.run()
+>>> vm.stack
+[1, 3, 9, 27, 81, 243, 729]
+```
+
+### [i, j, and k](https://forth-standard.org/standard/core/I)
+
+The letters `i`, `j`, and `k` are reserved words whose values are set by `do` loops and nested `do` loops (up to three levels).
+
+```python
+>>> vm = ForthMachine32("""
+... 10 5 do
+...   8 3 do
+...     5 0 do
+...       k 100 * j 10 * i + +
+...     loop
+...   loop
+... loop
+... """)
+>>> vm.run()
+>>> vm.stack
+[530, 531, 532, 533, 534,
+ 540, 541, 542, 543, 544,
+ 550, 551, 552, 553, 554,
+ 560, 561, 562, 563, 564,
+ 570, 571, 572, 573, 574,
+
+ 630, 631, 632, 633, 634,
+ 640, 641, 642, 643, 644,
+ 650, 651, 652, 653, 654,
+ 660, 661, 662, 663, 664,
+ 670, 671, 672, 673, 674,
+
+ 730, 731, 732, 733, 734,
+ 740, 741, 742, 743, 744,
+ 750, 751, 752, 753, 754,
+ 760, 761, 762, 763, 764,
+ 770, 771, 772, 773, 774,
+
+ 830, 831, 832, 833, 834,
+ 840, 841, 842, 843, 844,
+ 850, 851, 852, 853, 854,
+ 860, 861, 862, 863, 864,
+ 870, 871, 872, 873, 874,
+
+ 930, 931, 932, 933, 934,
+ 940, 941, 942, 943, 944,
+ 950, 951, 952, 953, 954,
+ 960, 961, 962, 963, 964,
+ 970, 971, 972, 973, 974]
+```
 
 ### begin .. again
 
