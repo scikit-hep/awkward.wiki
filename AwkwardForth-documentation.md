@@ -1137,9 +1137,14 @@ Since input buffers are untyped, lengths and positions are expressed in number o
 [40, 40, -1]
 ```
 
-### Input seek
+### Input seek, skip
 
-### Input skip
+The following words pop a value off the stack and use it to move the input buffer's position without reading:
+
+   * `seek`: jumps to an absolute position within the file;
+   * `skip`: moves a relative number of bytes in the file.
+
+Since input buffers are untyped, absolute and relative positions are expressed in number of bytes.
 
 ### Output declaration
 
