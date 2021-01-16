@@ -254,7 +254,7 @@ ValueError: 'is done' in AwkwardForth runtime: reached the end of the program; c
 (https://github.com/scikit-hep/awkward-1.0/blob/1.0.2/src/libawkward/forth/ForthMachine.cpp#L1302)
 ```
 
-Note that this `current_bytecode_position` refers to the absolute position in `bytecodes.content`, not a position relative to the beginning of a segment. The following example illustrates that, as well as the use of `current_recursion_depth`:
+Note that this `current_bytecode_position` refers to the absolute position in `bytecodes.content`, not a position relative to the beginning of a segment. The following example illustrates that, as well as the use of `current_recursion_depth` (PR [#653](https://github.com/scikit-hep/awkward-1.0/pull/653) may be required):
 
 ```python
 >>> vm = ForthMachine32("0 if 123 else 321 then")
