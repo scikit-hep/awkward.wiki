@@ -528,6 +528,16 @@ The letters `i`, `j`, and `k` are reserved words whose values are set by `do` lo
 
 ### begin .. again
 
+The `begin .. again` brackets a sequence of words and repeats them indefinitely. Only an error or a control-flow construct like `exit`, `halt`, and `pause` can break out of it. Programs can be simplified by repeating indefinitely and ignoring errors.
+
+```python
+>>> vm = ForthMachine32("input x begin x i-> stack again")
+>>> vm.run({"x": np.arange(10, dtype=np.int32)}, raise_read_beyond=False)
+'read beyond'
+>>> vm.stack
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
 ### begin .. until
 
 ### begin .. while .. repeat
@@ -538,11 +548,7 @@ The letters `i`, `j`, and `k` are reserved words whose values are set by `do` lo
 
 ### Variable declaration
 
-### Variable !
-
-### Variable +!
-
-### Variable @
+### Variable !, +!, and @
 
 ### dup
 
