@@ -802,21 +802,45 @@ Standard Forth does not have greater-or-equal or less-or-equal, but they are the
 
 The `0=` word checks for equality with zero, which is useful for normalizing booleans to `0` and `-1`.
 
-### invert
+### [invert](https://forth-standard.org/standard/core/INVERT), [and](https://forth-standard.org/standard/core/AND), [or](https://forth-standard.org/standard/core/OR), [xor](https://forth-standard.org/standard/core/XOR)
 
-### and
+Instead of logical operators, Forth has bitwise operators. For `invert` to serve as logical-not, the non-zero value must be `-1`, so normalize it with `0=`.
 
-### or
+```python
+>>> vm = ForthMachine32("0 invert")
+>>> vm.run()
+>>> vm.stack
+[-1]
+>>> vm = ForthMachine32("-1 invert")
+>>> vm.run()
+>>> vm.stack
+[0]
+>>> vm = ForthMachine32("1 invert")
+>>> vm.run()
+>>> vm.stack
+[-2]
+```
 
-### xor
+Likewise, `and` and `or` are bitwise-and and bitwise-or.
 
-### lshift
+```python
+>>> vm = ForthMachine32("1 2 or")
+>>> vm.run()
+>>> vm.stack
+[3]
+>>> vm = ForthMachine32("1 2 and")
+>>> vm.run()
+>>> vm.stack
+[0]
+```
 
-### rshift
+### [lshift](https://forth-standard.org/standard/core/LSHIFT) and [rshift](https://forth-standard.org/standard/core/RSHIFT)
 
-### false
+Left bitwise-shift and right bitwise-shift are good for bit fiddling.
 
-### true
+### [false](https://forth-standard.org/standard/core/FALSE) and [true](https://forth-standard.org/standard/core/TRUE)
+
+The `false` and `true` words are useful mnemonics for `0` and `-1`. They make source code easier to read.
 
 ## Documentation of built-in words specialized for I/O
 
