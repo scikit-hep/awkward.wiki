@@ -620,19 +620,58 @@ A variable name followed by "`@`" pushes the value of the variable to the stack.
 [15]
 ```
 
-### dup
+### [dup](https://forth-standard.org/standard/core/DUP), [drop](https://forth-standard.org/standard/core/DROP), [swap](https://forth-standard.org/standard/core/SWAP), [over](https://forth-standard.org/standard/core/OVER), [rot](https://forth-standard.org/standard/core/ROT), [nip](https://forth-standard.org/standard/core/NIP), [tuck](https://forth-standard.org/standard/core/TUCK)
 
-### drop
+These are the standard stack manipulation words.
 
-### swap
+```python
+>>> vm = ForthMachine32("1 2 3 4 dup")
+>>> vm.run()
+>>> vm.stack
+[1, 2, 3, 4, 4]
+```
 
-### over
+```python
+>>> vm = ForthMachine32("1 2 3 4 drop")
+>>> vm.run()
+>>> vm.stack
+[1, 2, 3]
+```
 
-### rot
+```python
+>>> vm = ForthMachine32("1 2 3 4 swap")
+>>> vm.run()
+>>> vm.stack
+[1, 2, 4, 3]
+```
 
-### nip
+```python
+>>> vm = ForthMachine32("1 2 3 4 over")
+>>> vm.run()
+>>> vm.stack
+[1, 2, 3, 4, 3]
+```
 
-### tuck
+```python
+>>> vm = ForthMachine32("1 2 3 4 rot")
+>>> vm.run()
+>>> vm.stack
+[1, 3, 4, 2]
+```
+
+```python
+>>> vm = ForthMachine32("1 2 3 4 nip")
+>>> vm.run()
+>>> vm.stack
+[1, 2, 4]
+```
+
+```python
+>>> vm = ForthMachine32("1 2 3 4 tuck")
+>>> vm.run()
+>>> vm.stack
+[1, 2, 4, 3, 4]
+```
 
 ### +
 
