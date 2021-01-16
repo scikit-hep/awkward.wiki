@@ -38,6 +38,8 @@ A ForthMachine compiles its source code once when it is constructed; new code re
 [8]
 ```
 
+### Controlling execution
+
 A ForthMachine has 3 states: "not ready," "paused," and "done." There are 6 methods that control execution of a ForthMachine:
 
    * `run(inputs)`: resets the state of the machine, starting in any state, and runs the main code from the beginning. If control reaches a `pause` word, the machine goes into the "paused" state. Otherwise, it goes into the "done" state.
@@ -160,6 +162,8 @@ Manipulating the stack outside of a program:
 [321]
 ```
 
+### Variables, inputs, and outputs
+
 AwkwardForth can also have (global, scalar) variables, (global, untyped) inputs, and (global, typed) outputs. (The language has no nested scopes.) Here is an example of a ForthMachine with a variable:
 
 ```python
@@ -204,6 +208,8 @@ A ForthMachine can have an arbitrary number of variables, inputs, and outputs, a
 
 AwkwardForth has no floating-point operations at all. (If we need to add one, it would be a separate floating-point stack, which is the typical way Forth implementations handle floating-point calculations, if at all.)
 
+### Inspecting the bytecode
+
 The bytecode instructions for an AwkwardForth program are a ListOffsetArray of 32-bit integers, which can be inspected and decompiled.
 
 ```python
@@ -223,6 +229,8 @@ else
   321
 then
 ```
+
+### Position in the code
 
 You can also get the current position in the bytecode (the position of the next instruction to be run) and a decompiled string of that instruction.
 
@@ -276,9 +284,21 @@ Note that this `current_bytecode_position` refers to the absolute position in `b
 >>> vm.current_bytecode_position, vm.current_recursion_depth(-1, 1)
 ```
 
+### Performance counters
+
+
+
+
+
+
+
+
+
+
+
 ## Documentation of standard words
 
-### Comments
+### [Comments](https://forth-standard.org/standard/core/p)
 
 Standard Forth has two types of comments: parentheses and backslash-to-end-of-line.
 
