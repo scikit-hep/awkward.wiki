@@ -673,17 +673,65 @@ These are the standard stack manipulation words.
 [1, 2, 4, 3, 4]
 ```
 
-### +
+### [+](https://forth-standard.org/standard/core/Plus), [-](https://forth-standard.org/standard/core/Minus), [*](https://forth-standard.org/standard/core/Times), [/](https://forth-standard.org/standard/core/Div), [mod](https://forth-standard.org/standard/core/MOD), [/mod](https://forth-standard.org/standard/core/DivMOD)
 
-### -
+Four-function arithmetic. For asymmetric operations (subtraction, division, and modulo), note the order of arguments: second-to-top first, then top.
 
-### *
+```python
+>>> vm = ForthMachine32("3 5 +")
+>>> vm.run()
+>>> vm.stack
+[8]
+```
 
-### /
+```python
+>>> vm = ForthMachine32("3 5 -")
+>>> vm.run()
+>>> vm.stack
+[-2]
+```
 
-### mod
+```python
+>>> vm = ForthMachine32("3 5 *")
+>>> vm.run()
+>>> vm.stack
+[15]
+```
 
-### /mod
+Forth, like Python and unlike C and Java, performs floor division, rather than integer division, so negative values round toward minus infinity, rather than rounding toward zero.
+
+```python
+>>> vm = ForthMachine32("22 7 /")
+>>> vm.run()
+>>> vm.stack
+[3]
+>>> vm = ForthMachine32("-22 7 /")
+>>> vm.run()
+>>> vm.stack
+[-4]
+```
+
+Forth, like Python and unlike C and Java, performs modulo, rather than remainder, so negative values round toward minus infinity, rather than rounding toward zero.
+
+```python
+>>> vm = ForthMachine32("22 7 mod")
+>>> vm.run()
+>>> vm.stack
+[1]
+>>> vm = ForthMachine32("-22 7 mod")
+>>> vm.run()
+>>> vm.stack
+[6]
+```
+
+The `/mod` operation does division and modulo in a single instruction. It pushes two values onto the stack.
+
+```python
+>>> vm = ForthMachine32("22 7 /mod")
+>>> vm.run()
+>>> vm.stack
+[1, 3]
+```
 
 ### negate
 
