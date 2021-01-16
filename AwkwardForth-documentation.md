@@ -254,6 +254,28 @@ ValueError: 'is done' in AwkwardForth runtime: reached the end of the program; c
 (https://github.com/scikit-hep/awkward-1.0/blob/1.0.2/src/libawkward/forth/ForthMachine.cpp#L1302)
 ```
 
+Note that this `current_bytecode_position` refers to the absolute position in `bytecodes.content`, not a position relative to the beginning of a segment. The following example illustrates that, as well as the use of `current_recursion_depth`:
+
+```python
+>>> vm = ForthMachine32("0 if 123 else 321 then")
+>>> ak.to_list(vm.bytecodes)
+[[0, 0, 4, 60, 61], [0, 123], [0, 321]]
+>>> vm.begin()
+>>> vm.current_bytecode_position, vm.current_recursion_depth, vm.current_instruction
+(0, 1, '0')
+>>> vm.step()
+>>> vm.current_bytecode_position, vm.current_recursion_depth, vm.current_instruction
+(2, 1, 'if\n  123\nelse\n  321\nthen')
+>>> vm.step()
+>>> vm.current_bytecode_position, vm.current_recursion_depth, vm.current_instruction
+(4, 1, '(anonymous segment at 2)')
+>>> vm.step()
+>>> vm.current_bytecode_position, vm.current_recursion_depth, vm.current_instruction
+(7, 2, '321')
+>>> vm.step()
+>>> vm.current_bytecode_position, vm.current_recursion_depth(-1, 1)
+```
+
 ## Documentation of standard words
 
 ## Documentation of built-in words specialized for I/O
