@@ -908,7 +908,37 @@ You'd only want to copy inputs to the stack before copying them to the output if
 
 #### Single value vs multiple values
 
+Reading a batch of data in one instruction is faster than reading the same data in many steps. To read a batch of data, prepend the "`*->`" word with a number sign (`#`). This pops a value off the stack to use as the number of items to read.
 
+The following examples result in the same output:
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... output y float32
+... 
+... 1000000 0 do
+...   x d-> y
+... loop
+... """)
+>>> vm.run({"x": np.arange(1000000) * 1.1})
+>>> vm["y"]
+<NumpyArray format="f" shape="1000000" data="0 1.1 2.2 3.3 4.4 ... 1.09999e+06 1.1e+06 1.1e+06 1.1e+06 1.1e+06" at="0x58cd86536de0"/>```
+
+and
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... output y float32
+... 
+... 1000000 x #d-> y
+... """)
+>>> vm.run({"x": np.arange(1000000) * 1.1})
+>>> vm["y"]
+<NumpyArray format="f" shape="1000000" data="0 1.1 2.2 3.3 4.4 ... 1.09999e+06 1.1e+06 1.1e+06 1.1e+06 1.1e+06" at="0x58cd8691a290"/>```
+
+but the second is faster because it involves two Forth instructions and one `memcpy`.
 
 #### Type codes
 
