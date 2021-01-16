@@ -526,7 +526,7 @@ The letters `i`, `j`, and `k` are reserved words whose values are set by `do` lo
  970, 971, 972, 973, 974]
 ```
 
-### begin .. again
+### [begin .. again](https://forth-standard.org/standard/core/AGAIN)
 
 The `begin .. again` brackets a sequence of words and repeats them indefinitely. Only an error or a control-flow construct like `exit`, `halt`, and `pause` can break out of it. Programs can be simplified by repeating indefinitely and ignoring errors.
 
@@ -538,17 +538,87 @@ The `begin .. again` brackets a sequence of words and repeats them indefinitely.
 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
 
-### begin .. until
+### [begin .. until](https://forth-standard.org/standard/core/UNTIL)
 
-### begin .. while .. repeat
+The `begin .. until` brackets a sequence of words and repeats them, popping a value from the stack at the end of the sequence, and using that value to determine whether to continue. If the value is `0`, the body repeats; otherwise, it stops. This is a posttest loop: the condition is part of the repeated body.
 
-### exit
+```python
+>>> vm = ForthMachine32("""
+... 10
+... begin
+...   dup 1-
+...   dup 0=
+... until
+... """)
+>>> vm.run()
+>>> vm.stack
+[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+```
 
-(no need for `unloop`)
+### [begin .. while .. repeat](https://forth-standard.org/standard/core/WHILE)
 
-### Variable declaration
+The `begin .. while .. repeat` brackets two sequences of words, executes the first unconditionally and, if non-zero, executes the second sequence. At the end of the second sequence, the control returns to the first sequence to re-evaluate the condition. This is a pretest loop: the condition has to be separated from the loop body like the parenthesized condition in a `while` loop in C:
 
-### Variable !, +!, and @
+```c
+while (condition) {
+  body
+}
+```
+
+### [exit](https://forth-standard.org/standard/core/EXIT)
+
+The `exit` word provides a non-local return from a word.
+
+```python
+>>> vm = ForthMachine32("""
+... : recursive   ( n -- n n-1 )
+...   dup 0= if
+...     exit
+...   then
+...   dup 1-
+...   recursive
+... ;
+... 10 recursive
+... """)
+>>> vm.run()
+>>> vm.stack
+[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+```
+
+If you're familiar with other Forths, note that AwkwardForth does not need an [unloop](https://forth-standard.org/standard/core/UNLOOP) to clean up after incomplete `do .. loop` constructs.
+
+### [Variable declaration](https://forth-standard.org/standard/core/VARIABLE)
+
+Variables are declared with `variable` followed by a name.
+
+```python
+>>> vm = ForthMachine32("variable x")
+>>> vm["x"]
+0
+```
+
+Variables have the same numerical type as the stack and global scope.
+
+### [Variable !, +!, and @](https://forth-standard.org/standard/core/Store)
+
+A variable name followed by "`!`" pops a value from the stack and assigns it to the variable.
+
+A variable name followed by "`+!`" pops a value from the stack and adds it to the variable.
+
+A variable name followed by "`@`" pushes the value of the variable to the stack.
+
+
+```python
+>>> vm = ForthMachine32("""
+... variable x
+... 10 x !
+... 5 x +!
+... x @
+... """)
+>>> vm.run()
+>>> vm.stack
+[15]
+```
 
 ### dup
 
