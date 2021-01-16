@@ -790,19 +790,17 @@ The `min` and `max` words pop two values from the stack and push one.
 [5]
 ```
 
-### =
+### [=](https://forth-standard.org/standard/core/Equal), [<>](https://forth-standard.org/standard/core/ne), [>](https://forth-standard.org/standard/core/more), >=, [<](https://forth-standard.org/standard/core/less), <=
 
-### <>
+Comparison operators pop two values from the stack and either push `-1` (true) or `0` (false).
 
-### >
+Note that equality is a single "`=`" and inequality is "`<>`".
 
-### >=
+Standard Forth does not have greater-or-equal or less-or-equal, but they are the obvious extensions.
 
-### <
+### [0=](https://forth-standard.org/standard/core/ZeroEqual)
 
-### <=
-
-### =0
+The `0=` word checks for equality with zero, which is useful for normalizing booleans to `0` and `-1`.
 
 ### invert
 
