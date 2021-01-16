@@ -844,13 +844,71 @@ The `false` and `true` words are useful mnemonics for `0` and `-1`. They make so
 
 ## Documentation of built-in words specialized for I/O
 
+AwkwardForth's input and output handling words are not standard Forth, but a reasonable extension of it for this domain-specific purpose.
+
 ### Input declaration
+
+Input buffers are declared in the same way as variables. If an input has been declared in the source code, it must be provided in the ForthMachine's `run(inputs)` and `begin(inputs)` methods.
+
+```python
+>>> vm = ForthMachine32("input x")
+>>> vm.run()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: AwkwardForth source code defines an input that was not provided: x
+
+(https://github.com/scikit-hep/awkward-1.0/blob/1.0.2/src/libawkward/forth/ForthMachine.cpp#L996)
+>>> import numpy as np
+>>> vm.run({"x": np.array([1, 2, 3])})
+```
 
 ### Input read
 
-#### To stack vs to output
+All of the words that read from an input buffer have the form: "`input-name *-> output-name`". The "`input-name`" is the name of one of the declared input buffers, the "`output-name`" is either a declared output buffer name or the special word "`stack`", and the "`*->`" is a word that ends in "`->`". There are 46 different words that end in "`->`". They are described below.
+
+#### To an output buffer or to the stack
+
+The destination for a read operation can either be an output buffer or the stack. Directly reading from input to output is faster and more information-preserving than reading from input to the stack and then writing from the stack to the output.
+
+Here's an example of reading directly to an output buffer:
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... output y float64
+... 
+... x d-> y
+... x d-> y
+... x d-> y
+... """)
+>>> vm.run({"x": np.array([1.1, 2.2, 3.3])})
+>>> vm["y"]
+<NumpyArray format="d" shape="3" data="1.1 2.2 3.3" at="0x58cd86525770"/>
+```
+
+Here is an example that goes through the stack:
+
+```python
+>>> vm = ForthMachine32("""
+... input x
+... output y float64
+... 
+... x d-> stack   y <- stack
+... x d-> stack   y <- stack
+... x d-> stack   y <- stack
+... """)
+>>> vm.run({"x": np.array([1.1, 2.2, 3.3])})
+>>> vm["y"]
+<NumpyArray format="d" shape="3" data="1 2 3" at="0x58cd8651b720"/>
+```
+
+Since the stack of this ForthMachine32 consists of 32-bit integers, the floating-point inputs get truncated before they can be written to the floating-point output.
+
+You'd only want to copy inputs to the stack before copying them to the output if you need to manipulate them in some way, and the only manipulations relevant in parsing are integer operations, such as cumulative sums and identifying seek points.
 
 #### Single value vs multiple values
+
+
 
 #### Type codes
 
