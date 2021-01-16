@@ -1009,7 +1009,8 @@ The following examples result in the same output:
 ... """)
 >>> vm.run({"x": np.arange(1000000) * 1.1})
 >>> vm["y"]
-<NumpyArray format="f" shape="1000000" data="0 1.1 2.2 3.3 4.4 ... 1.09999e+06 1.1e+06 1.1e+06 1.1e+06 1.1e+06" at="0x58cd86536de0"/>```
+<NumpyArray format="f" shape="1000000" data="0 1.1 2.2 3.3 4.4 ... 1.09999e+06 1.1e+06 1.1e+06 1.1e+06 1.1e+06" at="0x58cd86536de0"/>
+```
 
 and
 
@@ -1022,11 +1023,17 @@ and
 ... """)
 >>> vm.run({"x": np.arange(1000000) * 1.1})
 >>> vm["y"]
-<NumpyArray format="f" shape="1000000" data="0 1.1 2.2 3.3 4.4 ... 1.09999e+06 1.1e+06 1.1e+06 1.1e+06 1.1e+06" at="0x58cd8691a290"/>```
+<NumpyArray format="f" shape="1000000" data="0 1.1 2.2 3.3 4.4 ... 1.09999e+06 1.1e+06 1.1e+06 1.1e+06 1.1e+06" at="0x58cd8691a290"/>
+```
 
 but the second is faster because it involves two Forth instructions and one `memcpy`.
 
 #### Type codes
+
+Inputs are untyped; their interpretation depends on the sequence of 
+
+
+
 
 #### Big-endian vs little-endian
 
