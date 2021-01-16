@@ -1238,6 +1238,30 @@ If an output name is followed by `rewind`, it pops a positive value off the stac
 
 ## Documentation of built-in words for control flow
 
+The following words are not in Standard Forth. They exist to control the ForthMachine. Both of them can be used like any other word (e.g. they can appear in conditional branches or user-defined words).
+
 ### halt
 
+The `halt` word puts the ForthMachine into a "done" state, no matter where it is in execution. It also raises the "user halt" error, which can be silenced using `raise_user_halt=False`.
+
+```python
+>>> vm = ForthMachine32("halt")
+>>> vm.run(raise_user_halt=False)
+'user halt'
+```
+
 ### pause
+
+The `pause` word stops execution of the ForthMachine in such a way that execution can continue by calling `resume()` on the machine.
+
+```python
+>>> vm = ForthMachine32("1 2 pause 3 4")
+>>> vm.run()
+>>> vm.stack
+[1, 2]
+>>> vm.resume()
+>>> vm.stack
+[1, 2, 3, 4]
+```
+
+Pausing is described in greater detail above.
