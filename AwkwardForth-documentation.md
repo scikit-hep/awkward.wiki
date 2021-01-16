@@ -318,9 +318,68 @@ Literal integers in the source code put an integer on the stack. AwkwardForth ha
 [1, 2, -3, 4, 255]
 ```
 
-### User defined words: : .. ;
+### User defined words: [: .. ;](https://forth-standard.org/standard/core/Colon)
 
-### recurse
+The main distinction between Forth and a stack-based assembly language is that Forth allows the programmer to define new words. These words are like subroutines, but do not have formal argument lists or return values: they manipulate the stack like any built-in word. A word's "informal" arguments are the items it pops off the stack when it begins and its "informal" return values are the items it pushes onto the stack when it ends.
+
+It is customary to document a word with a comment like
+
+```forth
+: sum-of-squares ( x y -- sum )
+  dup *          ( x y -- x y*y )
+  swap           ( x y*y -- y*y x )
+  dup *          ( y*y x -- y*y x*x )
+  +              ( sum )
+;
+```
+
+That is, the state of the top of the stack (the rightmost end is the "top," where items get pushed and popped) before the operation is to the left of two hyphens "`--`" and the state of the top of the stack afterward is to the right. Here is that example as a ForthMachine:
+
+```python
+>>> vm = ForthMachine32("""
+... : sum-of-squares ( x y -- sum )
+...   dup *          ( x y -- x y*y )
+...   swap           ( x y*y -- y*y x )
+...   dup *          ( y*y x -- y*y x*x )
+...   +              ( sum )
+... ;
+... 3 4 sum-of-squares
+... """)
+>>> vm.run()
+>>> vm.stack
+[25]
+```
+
+User-defined words are used like any other word—in reverse Polish order. Thus, `3 4 sum-of-squares` calls this newly defined word.
+
+In AwkwardForth, words can be defined after they are used, and they can call themselves by name recursively. (Not all Forths allow that.) All declarations (new words, variables, inputs, and outputs) are compiled in a global namespace when a ForthMachine is constructed. However, words can only call previously defined words or themselves because this compilation proceeds in one pass. (It's also possible to define a word inside of a definition of a word, but there is no value in doing so, because namespaces are not scoped and Forth has no notion of a closure.)
+
+Note that a "common error" is to forget a space between the colon ("`:`") and the word it defines or the semicolon ("`;`") and the last word in the definition.
+
+### [recurse](https://forth-standard.org/standard/core/RECURSE)
+
+AwkwardForth functions can call themselves for recursion, but the standard defines `recurse` to allow it in systems without this ability. It is included for convenience in porting examples from other Forths. For example, Fibonacci numbers from [this page](http://cubbi.com/fibonacci/forth.html):
+
+```python
+>>> vm = ForthMachine32("""
+... : fibonacci    ( n -- nth-fibonacci-number )
+...   dup
+...   1 > if
+...     1- dup 1- recurse
+...     swap recurse
+...     +
+...   then
+... ;
+... 20 0 do
+...   i fibonacci
+... loop
+... """)
+>>> vm.run()
+>>> vm.stack
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181]
+```
+
+In this example, the word `recurse` could be replaced with `fibonacci`.
 
 ### if .. then
 
