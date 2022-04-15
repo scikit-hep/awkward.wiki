@@ -8,9 +8,9 @@ Description: all of these cards are issues that we definitely need to fix. The m
 
 Issues that aren't on this list (a) haven't been added yet, (b) should be closed without action, or (c) should become a [Discussion](https://github.com/scikit-hep/awkward-1.0/discussions).
 
-Search unprioritized open issues for [bug reports](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+%28unverified%29%22%2Cbug%2Ccleanup%2Cperformance+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5+): `is:open is:issue label:"bug (unverified)",bug,cleanup,performance no:project:scikit-hep/awkward-1.0/5`
+Search unprioritized open issues for [bug reports](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+%28unverified%29%22%2Cbug%2Ccleanup%2Cperformance+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5+): `is:open is:issue label:"bug (unverified)",bug,cleanup,performance`
 
-Search unprioritized open issues for [feature requests](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature%22+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5): `is:open is:issue label:"feature" no:project:scikit-hep/awkward-1.0/5`
+Search unprioritized open issues for [feature requests](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature%22+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5): `is:open is:issue label:"feature"`
 
 ## Version 1
 
