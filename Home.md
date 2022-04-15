@@ -1,8 +1,18 @@
 # Roadmap
 
+## Issue priority
+
+The [prioritized issue list](https://github.com/scikit-hep/awkward-1.0/projects/5) is an ongoing project.
+
+Description: all of these cards are issues that we definitely need to fix. The most urgent ones are on the top of each to-do list. The to-do lists are split into "easy" (maybe an hour, likely less than an afternoon) and "hard" (could take days, maybe a week or more).
+
+Issues that aren't on this list (a) haven't been added yet, (b) should be closed without action, or (c) should become a [Discussion](https://github.com/scikit-hep/awkward-1.0/discussions).
+
+Search unprioritized open issues for [bug reports](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+%28unverified%29%22%2Cbug%2Ccleanup%2Cperformance+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5+): `is:open is:issue label:"bug (unverified)",bug,cleanup,performance no:project:scikit-hep/awkward-1.0/5`
+
+Search unprioritized open issues for [feature requests](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature%22+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5): `is:open is:issue label:"feature" no:project:scikit-hep/awkward-1.0/5`
+
 ## Version 1
-
-
 
 ## Version 2
 
