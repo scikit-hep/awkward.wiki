@@ -18,6 +18,24 @@ Search unprioritized open issues for [feature requests](https://github.com/sciki
 
 See [Discussion #1151](https://github.com/scikit-hep/awkward-1.0/discussions/1151)
 
+### I/O formats to consider (from @mertindurant):
+
+- text
+  - json
+  - yaml
+  - xml
+  - text lines plus nested regex? (e.g., log files)
+- columnar binary
+  - parquet
+  - orc
+  - zarr (v3, or v2 with our own convention)
+- row binary
+  - protobuf
+  - avro
+  - thrift
+  - msgpack?
+- arrow services
+  - flight
 
 ## Deprecation schedule (interface-breaking changes)
 
