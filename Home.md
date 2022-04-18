@@ -1,5 +1,27 @@
 # Roadmap
 
+## Grand view and history
+
+Awkward Array is a project that started in mid-2018 (with [Femtocode](https://github.com/diana-hep/femtocode) and [OAMap](https://github.com/diana-hep/oamap) as predecessors) and has undergone two major revisions.
+
+   * [Awkward 0.x](https://github.com/scikit-hep/awkward-0.x) is now deprecated, it was a pure Python project that relied on NumPy for all array manipulation (not always possible).
+   * Awkward 1.x (this repo) is currently in production use, a Python project that uses C++ for tree and array manipulation. There were many API-breaking changes between the 0.x versions and 1.x (on purpose; it was an API redesign).
+   * Awkward 2.x (also in this repo, as a `_v2` submodule) is ready for testing, a Python project using C functions for array manipulation only—everything else is in Python. The API is nearly identical between the 1.x versions and 2.x, with the exception that our built-in lazy arrays will be dropped in favor of [Dask](https://github.com/ContinuumIO/dask-awkward/).
+
+Awkward 0.x and 1.x were released concurrently under two names (that's why there are vestigial `awkward0` and `awkward1` packages in PyPI). The transition to one consistent "`awkward`" package was not smooth and will not be repeated.
+
+Awkward 1.x and 2.x are released concurrently in the sense that 2.x is a submodule within 1.x: `awkward._v2`. It has been ready for testing since [Awkward 1.7.0](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.7.0) and can be called "complete" but not "in production" as of April 2022. **It will become the only released version of Awkward Array on December 1, 2022.**
+
+<img src="https://raw.githubusercontent.com/scikit-hep/awkward-1.0/main/docs-img/diagrams/awkward-timeline.svg" width="100%">
+
+## Current status
+
+Version 1.x is getting bug-fixes and minor features.
+
+Major new features are implemented in version 2.x only.
+
+See [Discussion #1151](https://github.com/scikit-hep/awkward-1.0/discussions/1151) and [this talk](https://github.com/jpivarski-talks/2022-04-06-pyhep-awkward-update/blob/main/part-2-awkward-updates.ipynb) for more about version 2.
+
 ## Issue priority
 
 The [prioritized issue list](https://github.com/scikit-hep/awkward-1.0/projects/5) is an ongoing project.
@@ -11,12 +33,6 @@ Issues that aren't on this list (a) haven't been added yet, (b) should be closed
 Search unprioritized open issues for [bug reports](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+%28unverified%29%22%2Cbug%2Ccleanup%2Cperformance+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5+): `is:open is:issue label:"bug (unverified)",bug,cleanup,performance`
 
 Search unprioritized open issues for [feature requests](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature%22+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5): `is:open is:issue label:"feature"`
-
-## Version 1
-
-## Version 2
-
-See [Discussion #1151](https://github.com/scikit-hep/awkward-1.0/discussions/1151)
 
 ### I/O formats to consider (from @mertindurant):
 
