@@ -34,24 +34,27 @@ Search unprioritized open issues for [feature requests](https://github.com/sciki
 
 ## Major projects
 
-### I/O formats to consider (from @mertindurant):
+All of the following concern version 2 only.
 
-- text
-  - json
-  - yaml
-  - xml
-  - text lines plus nested regex? (e.g., log files)
-- columnar binary
-  - parquet
-  - orc
-  - zarr (v3, or v2 with our own convention)
-- row binary
-  - protobuf
-  - avro
-  - thrift
-  - msgpack?
-- arrow services
-  - flight
+### I/O format coverage
+
+Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/886#issuecomment-931299550). **Bold** are done, _italic_ are planned or in progress, and plain are proposed but no definite plans to support.
+
+   * Text-based
+      - _JSON_ exists but will be refactored by Jim into a simpler interface, but covering file & string, bulk & streaming, single-document & newline-delimited, without & with a JSONSchema.
+      - YAML: is it important? Couldn't someone just `ak.from_iter(yaml.safe_load(data))`?
+      - XML: important, but maybe different schemas (XSDs) would require custom converters?
+      - text lines plus nested regex (e.g., log files): Wouldn't a custom converter always be necessary?
+   * Rowwise binary
+      - _Avro_: in progress by @aryan26roy (I expect it to be the fastest Avro-to-Python reader for arbitrary data types)
+      - Protobuf:
+      - Thrift:
+      - MessagePack: the same argument applies for all of these, but we should be prompted by use-cases.
+   * Columnar binary
+      - **Arrow arrays**: this is fundamental. Arrow flight, IPC, Feather or other services: can't this be done through the Arrow array routines?
+      - _Parquet_: `ak.from_parquet` is done; `ak.to_parquet` is next.
+      - _Zarr_ (v3, or v2 with our own convention): in discussion.
+      - ORC: only flat data are columnar; I'm not convinced this would be useful (if ORC → NumPy exists, then that's already the best that can be done).
 
 ## Deprecation schedule (API-breaking changes after 1.0)
 
