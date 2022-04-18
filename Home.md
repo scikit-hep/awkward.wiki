@@ -18,7 +18,7 @@ Awkward Array is a project that started in mid-2018 (with [Femtocode](https://gi
 
 Awkward 0.x and 1.x were released concurrently under two names (that's why there are vestigial `awkward0` and `awkward1` packages in PyPI). The transition to one consistent "`awkward`" package was not smooth and will not be repeated.
 
-Awkward 1.x and 2.x are released concurrently in the sense that 2.x is a submodule within 1.x: `awkward._v2`. It has been ready for testing since [Awkward 1.7.0](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.7.0) and can be called "complete" but not "in production" as of April 2022. **It will become the only non-deprecated version of Awkward Array on December 1, 2022.**
+Awkward 1.x and 2.x are released concurrently in the sense that 2.x is a submodule within 1.x: `awkward._v2`. It has been ready for testing since [version 1.7.0](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.7.0) and can be called "complete" but not "in production" as of [version 1.9.0rc1](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.9.0rc1). **It will become the only non-deprecated version of Awkward Array on December 1, 2022.**
 
 <img src="https://raw.githubusercontent.com/scikit-hep/awkward-1.0/main/docs-img/diagrams/awkward-timeline.svg" width="100%">
 
@@ -31,6 +31,8 @@ Bug-fix, cleanup, performance, or feature requests that aren't on this list for 
 Search unprioritized open issues for [bug reports](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+%28unverified%29%22%2Cbug%2Ccleanup%2Cperformance+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5+): `is:open is:issue label:"bug (unverified)",bug,cleanup,performance`
 
 Search unprioritized open issues for [feature requests](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature%22+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5): `is:open is:issue label:"feature"`
+
+## Major projects
 
 ### I/O formats to consider (from @mertindurant):
 
