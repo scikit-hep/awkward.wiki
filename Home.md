@@ -24,7 +24,7 @@ Awkward 1.x and 2.x are released concurrently in the sense that 2.x is a submodu
 
 <img src="https://raw.githubusercontent.com/scikit-hep/awkward-1.0/main/docs-img/diagrams/awkward-timeline.svg" width="100%">
 
-## Issue priority
+## Priority list for open issues
 
 [Issues](https://github.com/scikit-hep/awkward-1.0/issues) should either be resolved immediately or [prioritized here](https://github.com/scikit-hep/awkward-1.0/projects/5).
 
@@ -34,7 +34,7 @@ Search unprioritized open issues for [bug reports](https://github.com/scikit-hep
 
 Search unprioritized open issues for [feature requests](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature%22+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5): `is:open is:issue label:"feature"`
 
-## Major projects
+## Ongoing and planned major projects
 
 All of the following concern version 2 only.
 
