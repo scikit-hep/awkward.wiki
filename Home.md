@@ -2,11 +2,11 @@
 
 ## Current status
 
-Version 1.x is getting bug-fixes and minor features.
+Version 1.x is the current production version. It gets bug-fixes and minor features.
 
-Major new features are implemented in version 2.x only.
+Major new features are implemented in version 2.x only. See [discussion #1151](https://github.com/scikit-hep/awkward-1.0/discussions/1151), [this motivations talk](https://indico.cern.ch/event/855454/contributions/4605044/), and [this features talk](https://github.com/jpivarski-talks/2022-04-06-pyhep-awkward-update/blob/main/part-2-awkward-updates.ipynb) for more about version 2.
 
-See [Discussion #1151](https://github.com/scikit-hep/awkward-1.0/discussions/1151) and [this talk](https://github.com/jpivarski-talks/2022-04-06-pyhep-awkward-update/blob/main/part-2-awkward-updates.ipynb) for more about version 2.
+Date when version 1 will be deprecated: **December 1, 2022**.
 
 ## Grand view and history
 
@@ -18,7 +18,7 @@ Awkward Array is a project that started in mid-2018 (with [Femtocode](https://gi
 
 Awkward 0.x and 1.x were released concurrently under two names (that's why there are vestigial `awkward0` and `awkward1` packages in PyPI). The transition to one consistent "`awkward`" package was not smooth and will not be repeated.
 
-Awkward 1.x and 2.x are released concurrently in the sense that 2.x is a submodule within 1.x: `awkward._v2`. It has been ready for testing since [Awkward 1.7.0](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.7.0) and can be called "complete" but not "in production" as of April 2022. **It will become the only released version of Awkward Array on December 1, 2022.**
+Awkward 1.x and 2.x are released concurrently in the sense that 2.x is a submodule within 1.x: `awkward._v2`. It has been ready for testing since [Awkward 1.7.0](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.7.0) and can be called "complete" but not "in production" as of April 2022. **It will become the only non-deprecated version of Awkward Array on December 1, 2022.**
 
 <img src="https://raw.githubusercontent.com/scikit-hep/awkward-1.0/main/docs-img/diagrams/awkward-timeline.svg" width="100%">
 
@@ -51,7 +51,7 @@ Search unprioritized open issues for [feature requests](https://github.com/sciki
 - arrow services
   - flight
 
-## Deprecation schedule (interface-breaking changes)
+## Deprecation schedule (API-breaking changes after 1.0)
 
 The table below indicates when interface-breaking changes are planned; each is discussed in pull requests and issues. It doesn't include new additions that don't interfere with old behavior or corrections to bugs (i.e. behaviors that were _never_ intended and fixed immediately). Each deprecated feature is announced by a `DeprecationWarning` that indicates the target removal version/date.
 
