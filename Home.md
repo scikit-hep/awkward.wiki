@@ -22,7 +22,7 @@ Awkward 0.x and 1.x were released concurrently under two names (that's why there
 
 Awkward 1.x and 2.x are released concurrently in the sense that 2.x is a submodule within 1.x: `awkward._v2`. It has been ready for testing since [version 1.7.0](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.7.0) and can be called "complete" but not "in production" as of [version 1.9.0rc1](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.9.0rc1). **It will become the only non-deprecated version of Awkward Array on December 1, 2022.**
 
-<img src="https://raw.githubusercontent.com/scikit-hep/awkward-1.0/main/docs-img/diagrams/awkward-timeline.svg" width="100%">
+<a href="https://github.com/scikit-hep/awkward-1.0/blob/main/docs-img/diagrams/awkward-timeline.pdf"><img src="https://raw.githubusercontent.com/scikit-hep/awkward-1.0/main/docs-img/diagrams/awkward-timeline.svg" width="100%"></a>
 
 ## Priority list for open issues
 
