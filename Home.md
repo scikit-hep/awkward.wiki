@@ -36,6 +36,16 @@ Search unprioritized open issues for [feature requests](https://github.com/sciki
 
 All of the following concern version 2 only.
 
+### GPU backend
+
+### GPUs through Numba
+
+### Autodiff through JAX
+
+### C++ JIT
+
+### RDataFrame integration
+
 ### I/O format coverage
 
 Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/886#issuecomment-931299550). **Bold** are done, _italic_ are planned or in progress, and plain are proposed but no definite plans to support.
@@ -57,6 +67,10 @@ Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/8
       - ORC: only flat data are columnar; I'm not convinced this would be useful (if ORC → NumPy exists, then that's already the best that can be done).
    * ROOT (not entirely columnar, not entirely rowwise)
       - _Uproot_: needs to be updated from Awkward 1 to Awkward 2, see [Google Summer of Code project](https://hepsoftwarefoundation.org/gsoc/2022/proposal_IRIS-HEP-Uproot-Dask.html).
+
+### String operations
+
+### Map operations
 
 ### Documentation revamp
 
