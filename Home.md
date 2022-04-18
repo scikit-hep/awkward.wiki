@@ -8,6 +8,8 @@ Major new features are implemented in version 2.x only. See [discussion #1151](h
 
 Date when version 1 will be deprecated: **December 1, 2022**.
 
+See [release notes](https://awkward-array.readthedocs.io/en/latest/_auto/changelog.html) for a changelog.
+
 ## Grand view and history
 
 Awkward Array is a project that started in mid-2018 (with [Femtocode](https://github.com/diana-hep/femtocode) and [OAMap](https://github.com/diana-hep/oamap) as predecessors) and has undergone two major revisions.
