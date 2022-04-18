@@ -56,6 +56,16 @@ Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/8
       - _Zarr_ (v3, or v2 with our own convention): in discussion.
       - ORC: only flat data are columnar; I'm not convinced this would be useful (if ORC → NumPy exists, then that's already the best that can be done).
 
+### Documentation revamp
+
+The split between tutorials on Netlify (https://awkward-array.org) and references on Readthedocs (https://awkward-array.readthedocs.io/) is confusing; [some people](https://news.ycombinator.com/item?id=29576323) see all of the TODOs on Netlify and assume that the project is immature or that the information is not available in the references. The three-way split between tutorials, Python references, and C++ references clutters the page; C++ references are no longer very relevant.
+
+JupyterBook hasn't been working: there are errors in the notebooks that don't get caught by the CI tests we deliberately made for them. If the examples aren't tested, they might as well be hard-coded into Sphinx pages (like the references).
+
+It's possible to put the split between tutorials and references (and internals) into left-bar groups, as in [Uproot's documentation](https://uproot.readthedocs.io/). That argues for Readthedocs being the One True Documentation Site. The main page would have to become more of a landing page, with material copied over from the current Netlify site, including the tutorials that already exist.
+
+The future of the documentation site is being discussed in [#1366](https://github.com/scikit-hep/awkward-1.0/issues/1366).
+
 ## Deprecation schedule (API-breaking changes after 1.0)
 
 The table below indicates when interface-breaking changes are planned; each is discussed in pull requests and issues. It doesn't include new additions that don't interfere with old behavior or corrections to bugs (i.e. behaviors that were _never_ intended and fixed immediately). Each deprecated feature is announced by a `DeprecationWarning` that indicates the target removal version/date.
