@@ -34,7 +34,7 @@ Search unprioritized open issues for [bug reports](https://github.com/scikit-hep
 
 Search unprioritized open issues for [feature requests](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature%22+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5): `is:open is:issue label:"feature"`
 
-## Ongoing and planned major projects
+## Ongoing and planned projects
 
 All of the following concern version 2 only.
 
