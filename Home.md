@@ -55,6 +55,8 @@ Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/8
       - _Parquet_: `ak.from_parquet` is done; `ak.to_parquet` is next.
       - _Zarr_ (v3, or v2 with our own convention): in discussion.
       - ORC: only flat data are columnar; I'm not convinced this would be useful (if ORC → NumPy exists, then that's already the best that can be done).
+   * ROOT (not entirely columnar, not entirely rowwise)
+      - _Uproot_: needs to be updated from Awkward 1 to Awkward 2, see [Google Summer of Code project](https://hepsoftwarefoundation.org/gsoc/2022/proposal_IRIS-HEP-Uproot-Dask.html).
 
 ### Documentation revamp
 
