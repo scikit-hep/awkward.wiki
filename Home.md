@@ -38,13 +38,35 @@ All of the following concern version 2 only.
 
 ### GPU backend
 
+@swishdiff built the infrastructure for copying `ak.Array` to and from GPUs and performing some computations on them there (asynchronously).
+
+Something like 90 kernels have been ported to CUDA. That's not enough to do general analysis (including most slices), but it's a start and a demonstration that it can be done. (None of these kernels are auto-generated anymore; they're [in source control](https://github.com/scikit-hep/awkward-1.0/tree/main/src/awkward/_v2/_connect/cuda/cuda_kernels).)
+
+There has been little to no attempt to optimize GPU operations, yet. Of course that will be a major project someday.
+
+Only targeting Nvidia GPUs (i.e. CUDA), but all platforms that CuPy supports (because we use CuPy to compile and run them). Unlike previous attempts at GPU support, a separate `awkward-cuda-kernels` package will not be necessary.
+
 ### GPUs through Numba
+
+@gmarkall implemented extension types for `numba.cuda` (see [this talk](https://www.nvidia.com/en-us/on-demand/session/gtcspring22-s41056/)). Maybe they'll just work, or maybe they'll require extra effort to make it work. As a first step, we need to test it.
 
 ### Autodiff through JAX
 
+@swishdiff is working on a first version of this. The goal is for Awkward Arrays to be recognized as a JAX PyTree type, so that they can be used in functions that have been differentiated with `jax.grad`.
+
+Targeting only autodiff, not JIT-compilation in JAX.
+
 ### C++ JIT
 
+Just as Awkward Array generates code for JIT-compilation in Numba, it now generates C++ code for C++ JIT compilers. Standalone cppyy and ROOT are the two targets. Needs boxing and unboxing in cppyy and code generation for LayoutBuilder.
+
 ### RDataFrame integration
+
+@ianna is working on Awkward → RDataFrame [#1374](https://github.com/scikit-hep/awkward-1.0/pull/1374), to be followed by RDataFrame → Awkward. This uses the C++ JIT extensively.
+
+### Pandas integration
+
+Beyond `ak.to_pandas`, it will be necessary for Awkward Arrays to be wrapped as Pandas columns (Series). That will almost certainly need to be done in a separate Python package, probably a separate GitHub repo (to solve the problems described in [#350](https://github.com/scikit-hep/awkward-1.0/issues/350)).
 
 ### I/O format coverage
 
@@ -70,7 +92,11 @@ Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/8
 
 ### String operations
 
+@martindurant has plans for wrapping Rust's Unicode-aware string library as vectorized string functions in `ak.str.*`.
+
 ### Map operations
+
+Need lookup operations for the `"__array__": "map"` type.
 
 ### Documentation revamp
 
