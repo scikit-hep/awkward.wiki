@@ -1,5 +1,13 @@
 # Roadmap
 
+## Current status
+
+Version 1.x is getting bug-fixes and minor features.
+
+Major new features are implemented in version 2.x only.
+
+See [Discussion #1151](https://github.com/scikit-hep/awkward-1.0/discussions/1151) and [this talk](https://github.com/jpivarski-talks/2022-04-06-pyhep-awkward-update/blob/main/part-2-awkward-updates.ipynb) for more about version 2.
+
 ## Grand view and history
 
 Awkward Array is a project that started in mid-2018 (with [Femtocode](https://github.com/diana-hep/femtocode) and [OAMap](https://github.com/diana-hep/oamap) as predecessors) and has undergone two major revisions.
@@ -14,21 +22,11 @@ Awkward 1.x and 2.x are released concurrently in the sense that 2.x is a submodu
 
 <img src="https://raw.githubusercontent.com/scikit-hep/awkward-1.0/main/docs-img/diagrams/awkward-timeline.svg" width="100%">
 
-## Current status
-
-Version 1.x is getting bug-fixes and minor features.
-
-Major new features are implemented in version 2.x only.
-
-See [Discussion #1151](https://github.com/scikit-hep/awkward-1.0/discussions/1151) and [this talk](https://github.com/jpivarski-talks/2022-04-06-pyhep-awkward-update/blob/main/part-2-awkward-updates.ipynb) for more about version 2.
-
 ## Issue priority
 
-The [prioritized issue list](https://github.com/scikit-hep/awkward-1.0/projects/5) is an ongoing project.
+[Issues](https://github.com/scikit-hep/awkward-1.0/issues) should either be resolved immediately or [prioritized here](https://github.com/scikit-hep/awkward-1.0/projects/5).
 
-Description: all of these cards are issues that we definitely need to fix. The most urgent ones are on the top of each to-do list. The to-do lists are split into "easy" (maybe an hour, likely less than an afternoon) and "hard" (could take days, maybe a week or more).
-
-Issues that aren't on this list (a) haven't been added yet, (b) should be closed without action, or (c) should become a [Discussion](https://github.com/scikit-hep/awkward-1.0/discussions).
+Bug-fix, cleanup, performance, or feature requests that aren't on this list for more than a few days (a) should be added, (b) should be closed without action, or (c) should become a [Discussion](https://github.com/scikit-hep/awkward-1.0/discussions).
 
 Search unprioritized open issues for [bug reports](https://github.com/scikit-hep/awkward-1.0/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+%28unverified%29%22%2Cbug%2Ccleanup%2Cperformance+no%3Aproject%3Ascikit-hep%2Fawkward-1.0%2F5+): `is:open is:issue label:"bug (unverified)",bug,cleanup,performance`
 
