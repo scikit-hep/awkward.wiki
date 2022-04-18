@@ -110,7 +110,9 @@ It's possible to put the split between tutorials and references (and internals) 
 
 The future of the documentation site is being discussed in [#1366](https://github.com/scikit-hep/awkward-1.0/issues/1366).
 
-## Deprecation schedule (API-breaking changes after 1.0)
+## Deprecation schedule
+
+### API-breaking changes after 1.0
 
 The table below indicates when interface-breaking changes are planned; each is discussed in pull requests and issues. It doesn't include new additions that don't interfere with old behavior or corrections to bugs (i.e. behaviors that were _never_ intended and fixed immediately). Each deprecated feature is announced by a `DeprecationWarning` that indicates the target removal version/date.
 
@@ -131,3 +133,7 @@ See [release history](https://awkward-array.readthedocs.io/en/latest/_auto/chang
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:-----------:|:----------------------------------------------|
 | 1.9.0 | before 2022-12-01 | Last planned update to 1.x series. |
+
+### API-breaking changes after 2.0
+
+The version 2.x API is technically in flux until an actual version 2.0.0 is released. When it is, any scheduled changes will be listed here.
