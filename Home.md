@@ -75,20 +75,19 @@ Beyond `ak.to_pandas`, it will be necessary for Awkward Arrays to be wrapped as 
 Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/886#issuecomment-931299550). **Bold** are done, _italic_ are planned or in progress, and plain are proposed but no definite plans to support.
 
    * Text-based
-      - _JSON_ exists but will be refactored by Jim into a simpler interface, but covering file & string, bulk & streaming, single-document & newline-delimited, without & with a JSONSchema.
-      - YAML: is it important? Couldn't someone just `ak.from_iter(yaml.safe_load(data))`?
+      - _JSON_ exists but will be refactored by Jim into a simpler interface, but covering file (streaming) & string (bulk), single-document & newline-delimited, without & with a JSONSchema.
       - XML: important, but maybe different schemas (XSDs) would require custom converters?
-      - text lines plus nested regex (e.g., log files): Wouldn't a custom converter always be necessary?
+      - CSV with JSON in columns
+      - log files somehow (by example)
    * Rowwise binary
       - _Avro_: in progress by @aryan26roy (I expect it to be the fastest Avro-to-Python reader for arbitrary data types)
-      - Protobuf:
-      - Thrift:
-      - MessagePack: the same argument applies for all of these, but we should be prompted by use-cases.
+      - Protobuf: same argument as Avro.
+      - Kaitai Struct: there's a nuclear physics use-case.
+      - HDF5 vlen?
    * Columnar binary
       - **Arrow arrays**: this is fundamental. Arrow flight, IPC, Feather or other services: can't this be done through the Arrow array routines?
       - _Parquet_: `ak.from_parquet` is done; `ak.to_parquet` is next.
-      - _Zarr_ (v3, or v2 with our own convention): in discussion.
-      - ORC: only flat data are columnar; I'm not convinced this would be useful (if ORC → NumPy exists, then that's already the best that can be done).
+      - _Zarr_ (v3 with our own convention): in discussion.
    * ROOT (not entirely columnar, not entirely rowwise)
       - _Uproot_: needs to be updated from Awkward 1 to Awkward 2, see [Google Summer of Code project](https://hepsoftwarefoundation.org/gsoc/2022/proposal_IRIS-HEP-Uproot-Dask.html).
 
