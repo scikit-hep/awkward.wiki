@@ -66,6 +66,14 @@ Just as Awkward Array generates code for JIT-compilation in Numba, it now genera
 
 @ianna is working on Awkward → RDataFrame [#1374](https://github.com/scikit-hep/awkward-1.0/pull/1374), to be followed by RDataFrame → Awkward. This uses the C++ JIT extensively.
 
+### JIT-compiling LayoutBuilder
+
+The current implementation of LayoutBuilder currently goes through AwkwardForth, which is slower than C++, but faster than the alternatives when you don't have a JIT compiler. But it looks like we'll only be using LayoutBuilder in contexts when we have a JIT compiler. (If you're running Python code, you probably don't care about the difference between ArrayBuilder and LayoutBuilder.) This is an upcoming summer project.
+
+### LayoutBuilder in Numba
+
+A logical extension of the above, but unfortunately it means a whole new implementation because of the big differences between Numba and writing code in a compiled language like C++. Unlike the above, we don't know who and when LayoutBuilder would be implemented in Numba, but if you're interested in learning a lot about Numba internals, this would be a good project.
+
 ### Pandas integration
 
 Beyond `ak.to_pandas`, it will be necessary for Awkward Arrays to be wrapped as Pandas columns (Series). That will almost certainly need to be done in a separate Python package, probably a separate GitHub repo (to solve the problems described in [#350](https://github.com/scikit-hep/awkward-1.0/issues/350)).
