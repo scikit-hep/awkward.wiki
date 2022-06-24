@@ -78,6 +78,8 @@ A logical extension of the above, but unfortunately it means a whole new impleme
 
 Beyond `ak.to_pandas`, it will be necessary for Awkward Arrays to be wrapped as Pandas columns (Series). That will almost certainly need to be done in a separate Python package, probably a separate GitHub repo (to solve the problems described in [#350](https://github.com/scikit-hep/awkward-1.0/issues/350)).
 
+This will be needed for the spatialpandas project and comes up often in non-HEP contexts, like [this one](https://github.com/scverse/anndata/pull/647#issuecomment-1160446512).
+
 ### I/O format coverage
 
 Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/886#issuecomment-931299550). **Bold** are done, _italic_ are planned or in progress, and plain are proposed but no definite plans to support.
