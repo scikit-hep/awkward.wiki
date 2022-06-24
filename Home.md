@@ -80,6 +80,8 @@ Beyond `ak.to_pandas`, it will be necessary for Awkward Arrays to be wrapped as 
 
 This will be needed for the spatialpandas project and comes up often in non-HEP contexts, like [this one](https://github.com/scverse/anndata/pull/647#issuecomment-1160446512).
 
+Example to start with: https://github.com/martindurant/awkward_extras/tree/main/awkward_pandas
+
 ### I/O format coverage
 
 Adapted from [#886 (comment)](https://github.com/scikit-hep/awkward-1.0/issues/886#issuecomment-931299550). **Bold** are done, _italic_ are planned or in progress, and plain are proposed but no definite plans to support.
