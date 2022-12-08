@@ -4,7 +4,7 @@
 
 Awkward Array is a project that started in mid-2018 (with [Femtocode](https://github.com/diana-hep/femtocode) and [OAMap](https://github.com/diana-hep/oamap) as predecessors) and has undergone two major revisions.
 
-   * [Awkward 0.x](https://github.com/scikit-hep/awkward-0.x) is now deprecated. It was a pure Python project that relied on NumPy for all array manipulation (not always possible).
+   * Awkward 0.x ([another repo](https://github.com/scikit-hep/awkward-0.x)) is now deprecated. It was a pure Python project that relied on NumPy for all array manipulation (not always possible).
    * Awkward 1.x (this repo, [main-v1](https://github.com/scikit-hep/awkward/tree/main-v1) branch) is also deprecated, though it's still open to critical bug-fixes. It was a C++ re-write of the original, allowing for major changes in the user interface.
    * Awkward 2.x (this repo, [main](https://github.com/scikit-hep/awkward/tree/main) branch) is the current production version of Awkward Array. The previous version was mostly _ported_ from C++ to Python, keeping nearly all of the user interface intact. Some features are now handled by external packages, such as [dask-awkward](https://github.com/dask-contrib/dask-awkward) and [awkward-pandas](https://github.com/intake/awkward-pandas).
 
