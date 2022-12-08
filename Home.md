@@ -44,9 +44,9 @@ The following are planned:
 | [1.5.0](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.5.0) | 2021-09-12 | _(none)_ |
 | 1.6.0 | _(skipped)_ | A deprecation was scheduled for "1.7.0, Oct 1, 2021," but we were a version number behind when October came, so the number 1.6.0 was skipped. |
 | [1.7.0](https://github.com/scikit-hep/awkward-1.0/releases/tag/1.7.0) | 2021-12-02 | [ak.fill_none](https://awkward-array.readthedocs.io/en/latest/_auto/ak.fill_none.html) default `axis` will be `-1`. Until then, all uses without an explicit `axis` raise warnings. |
-| 1.8.0 | 2022-03-01 | No support for Python 2 or 3.5. Minimum Python version is 3.6. |
-| 1.9.0 | 2022-09-02 | Last new features in 1.x. |
-| 1.10.0 | 2022-09-19 | Like 1.9.0, but the minimum Python version is 3.7. |
+| [1.8.0](https://github.com/scikit-hep/awkward/releases/tag/1.8.0) | 2022-03-01 | No support for Python 2 or 3.5. Minimum Python version is 3.6. |
+| [1.9.0](https://github.com/scikit-hep/awkward/releases/tag/v1.9.0) | 2022-09-02 | Last new features in 1.x. |
+| [1.10.0](https://github.com/scikit-hep/awkward/releases/tag/v1.10.0) | 2022-09-19 | Like 1.9.0, but the minimum Python version is 3.7. |
 
 ### API-breaking changes after 2.0
 
