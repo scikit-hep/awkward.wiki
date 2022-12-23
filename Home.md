@@ -50,10 +50,17 @@ The following are planned:
 
 ### API-breaking changes after 2.0
 
+Deprecations are added immediately as warnings and they describe changes that would result in an error _two minor versions_ in the future. That is, deprecations introduced in 2.0 come into effect in 2.2, so even a deprecation introduced right before the 2.0 → 2.1 transition will have a grace period.
+
+There will be at least one month between each minor version release, so if you keep your copy of `awkward` up to date, you will have at least one month of warning, but usually more.
+
+(Yes, this is essentially SemVer shifted one decimal place to the right.)
+
 | Version number | Release date | Deprecated features removed in this version |
 |:--------------:|:------------:|:--------------------------------------------|
-| 2.0.0 | 2022-12-09 | |
+| [2.0.0](https://github.com/scikit-hep/awkward/releases/tag/v2.0.0) | 2022-12-09 | Major release: see [release notes](https://github.com/scikit-hep/awkward/releases/tag/v2.0.0). |
 
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:-----------:|:----------------------------------------------|
-| 2.1.0 | ? | |
+| 2.1.0 | ? | _(none)_ |
+| 2.2.0 | ? | The `flatten_records` argument will be removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). |
