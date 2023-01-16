@@ -60,7 +60,7 @@ There will be at least one month between each minor version release, so if you k
 |:--------------:|:------------:|:--------------------------------------------|
 | [2.0.0](https://github.com/scikit-hep/awkward/releases/tag/v2.0.0) | 2022-12-09 | Major release: see [release notes](https://github.com/scikit-hep/awkward/releases/tag/v2.0.0). |
 
-| Version number | Target date | Deprecated features to remove in this version |
-|:--------------:|:-----------:|:----------------------------------------------|
-| 2.1.0 | ? | _(none)_ |
-| 2.2.0 | ? | The `flatten_records` argument will be removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). |
+| Version number | Target date | Deprecated features to remove in this version                                                                                                                                                                        |
+|----------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2.1.0          | ?           | _(none)_                                                                                                                                                                                                             |
+| 2.2.0          | ?           | The `flatten_records` argument will be removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). The `Content.to_numpy()` method will be removed. It has been replaced by `Content.to_backend_array(..., backend)`. |
