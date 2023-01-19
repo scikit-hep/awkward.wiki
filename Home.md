@@ -62,5 +62,5 @@ There will be at least one month between each minor version release, so if you k
 
 | Version number | Target date | Deprecated features to remove in this version                                                                                                                                                                        |
 |----------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 2.1.0          | ?           | NumPy 1.17.0 becomes the minimum version. |
+| 2.1.0          | 2023-02-01 | NumPy 1.17.0 becomes the minimum version. |
 | 2.2.0          | ?           | The `flatten_records` argument will be removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). <br /> The `Content.to_numpy()` method will be removed. It has been replaced by `Content.to_backend_array(..., backend)`. |
