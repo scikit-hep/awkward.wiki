@@ -61,8 +61,8 @@ There will be at least one month between each minor version release, so if you k
 | [2.0.0](https://github.com/scikit-hep/awkward/releases/tag/v2.0.0) | 2022-12-09 | Major release: see [release notes](https://github.com/scikit-hep/awkward/releases/tag/v2.0.0). |
 | [2.1.0](https://github.com/scikit-hep/awkward/releases/tag/v2.1.0) | 2023-03-07 | NumPy 1.17.0 became the minimum version. |
 
-| Version number | <div style="width:150px">Target date</div> | Deprecated features to remove in this version |
+| Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:------------:|:--------------------------------------------|
-| 2.2.0          | 2023-05-01 | The `flatten_records` argument will be removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). <br /> The `Content.to_numpy()` method will be removed. It has been replaced by `Content.to_backend_array(..., backend)`. |
+| 2.2.0          | <div style="width:150px">2023-05-01</div> | The `flatten_records` argument will be removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). <br /> The `Content.to_numpy()` method will be removed. It has been replaced by `Content.to_backend_array(..., backend)`. |
 | 2.3.0          | 2023-07-01 | No support for Python 3.7 ([end of life: 2023-06-27](https://peps.python.org/pep-0537/)); minimum Python version is 3.8. |
 | 2.4.0          | 2023-09-01 |  |
