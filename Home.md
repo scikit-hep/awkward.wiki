@@ -60,9 +60,12 @@ There will be at least one month between each minor version release, so if you k
 |:--------------:|:------------:|:--------------------------------------------|
 | [2.0.0](https://github.com/scikit-hep/awkward/releases/tag/v2.0.0) | 2022&#8209;12&#8209;09 | Major release: see [release notes](https://github.com/scikit-hep/awkward/releases/tag/v2.0.0). |
 | [2.1.0](https://github.com/scikit-hep/awkward/releases/tag/v2.1.0) | 2023&#8209;03&#8209;07 | NumPy 1.17.0 became the minimum version. |
-| [2.2.0](https://github.com/scikit-hep/awkward/releases/tag/v2.2.0) | 2023&#8209;05&#8209;01 | The `flatten_records` argument has been removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). <br /> The `Content.to_numpy()` method has been removed., and replaced by `Content.to_backend_array(..., backend)`. |
+| [2.2.0](https://github.com/scikit-hep/awkward/releases/tag/v2.2.0) | 2023&#8209;05&#8209;01 | The `flatten_records` argument has been removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). |
+| | | The `Content.to_numpy()` method has been removed., and replaced by `Content.to_backend_array(..., backend)`. |
 
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:------------:|:--------------------------------------------|
 | 2.3.0          | 2023&#8209;07&#8209;01 | No support for Python 3.7 ([end of life: 2023-06-27](https://peps.python.org/pep-0537/)); minimum Python version is 3.8. `ak.forms.length_zero_array`'s `highlevel` and `behavior` arguments will be removed. |
-| 2.4.0          | 2023&#8209;09&#8209;01 | `typestr` argument will be removed from `Form` objects. `Form.type_from_behavior(...)` will be removed in favor of `Form.type`. `ak.typetracer.empty_if_typetracer` will be removed in favor of `ak.typetracer.length_zero_if_typetracer`. |
+| 2.4.0          | 2023&#8209;09&#8209;01 | `typestr` argument will be removed from `Form` objects. |
+| | | `Form.type_from_behavior(...)` will be removed in favor of `Form.type`. |
+| | | `ak.typetracer.empty_if_typetracer` will be removed in favor of `ak.typetracer.length_zero_if_typetracer`. |
