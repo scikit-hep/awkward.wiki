@@ -65,4 +65,4 @@ There will be at least one month between each minor version release, so if you k
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:------------:|:--------------------------------------------|
 | 2.3.0          | 2023&#8209;07&#8209;01 | No support for Python 3.7 ([end of life: 2023-06-27](https://peps.python.org/pep-0537/)); minimum Python version is 3.8. `ak.forms.length_zero_array`'s `highlevel` and `behavior` arguments will be removed. |
-| 2.4.0          | 2023&#8209;09&#8209;01 | `typestr` argument will be removed from `Form` objects. `Form.type_from_behavior(...)` will be removed in favor of `Form.type`. |
+| 2.4.0          | 2023&#8209;09&#8209;01 | `typestr` argument will be removed from `Form` objects. `Form.type_from_behavior(...)` will be removed in favor of `Form.type`. `ak.typetracer.empty_if_typetracer` will be removed in favor of `ak.typetracer.length_zero_if_typetracer`. |
