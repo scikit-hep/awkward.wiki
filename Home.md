@@ -69,3 +69,4 @@ There will be at least one month between each minor version release, so if you k
 | 2.4.0          | 2023&#8209;09&#8209;01 | `typestr` argument will be removed from `Form` objects. |
 | | | `Form.type_from_behavior(...)` will be removed in favor of `Form.type`. |
 | | | `ak.typetracer.empty_if_typetracer` will be removed in favor of `ak.typetracer.length_zero_if_typetracer`. |
+| | | `UnionArray.simplified`'s `merge` argument will be removed. (It will always merge. We assume elsewhere that it is merged, so maybe this is more of a bug-fix than a deprecation.) |
