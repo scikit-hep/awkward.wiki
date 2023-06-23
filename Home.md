@@ -70,3 +70,4 @@ There will be at least one month between each minor version release, so if you k
 | | | `Form.type_from_behavior(...)` will be removed in favor of `Form.type`. |
 | | | `ak.typetracer.empty_if_typetracer` will be removed in favor of `ak.typetracer.length_zero_if_typetracer`. |
 | | | `UnionArray.simplified`'s `merge` argument will be removed. (It will always merge. We assume elsewhere that it is merged, so maybe this is more of a bug-fix than a deprecation.) |
+| | | `StringBehavior` and `ByteStringBehavior` will be removed. They're already not used internally in the Awkward codebase anymore. |
