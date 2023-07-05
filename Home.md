@@ -62,12 +62,13 @@ There will be at least one month between each minor version release, so if you k
 | [2.1.0](https://github.com/scikit-hep/awkward/releases/tag/v2.1.0) | 2023&#8209;03&#8209;07 | NumPy 1.17.0 became the minimum version. |
 | [2.2.0](https://github.com/scikit-hep/awkward/releases/tag/v2.2.0) | 2023&#8209;05&#8209;01 | The `flatten_records` argument has been removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). |
 | | | The `Content.to_numpy()` method has been removed., and replaced by `Content.to_backend_array(..., backend)`. |
+| [2.3.0](https://github.com/scikit-hep/awkward/releases/tag/v2.3.0) | 2023&#8209;07&#8209;04 | No support for Python 3.7 ([end of life: 2023-06-27](https://peps.python.org/pep-0537/)); minimum Python version is 3.8. `ak.forms.length_zero_array`'s `highlevel` and `behavior` arguments will be removed. |
 
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:------------:|:--------------------------------------------|
-| 2.3.0          | 2023&#8209;07&#8209;01 | No support for Python 3.7 ([end of life: 2023-06-27](https://peps.python.org/pep-0537/)); minimum Python version is 3.8. `ak.forms.length_zero_array`'s `highlevel` and `behavior` arguments will be removed. |
 | 2.4.0          | 2023&#8209;09&#8209;01 | `typestr` argument will be removed from `Form` objects. |
 | | | `Form.type_from_behavior(...)` will be removed in favor of `Form.type`. |
 | | | `ak.typetracer.empty_if_typetracer` will be removed in favor of `ak.typetracer.length_zero_if_typetracer`. |
 | | | `UnionArray.simplified`'s `merge` argument will be removed. (It will always merge. We assume elsewhere that it is merged, so maybe this is more of a bug-fix than a deprecation.) |
 | | | The built-in string and categorical behaviors will be removed. They're already not used internally in the Awkward codebase anymore. |
+| 2.5.0          | 2023&#8209;11&#8209;01 | |
