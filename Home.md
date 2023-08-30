@@ -62,6 +62,7 @@ There will be at least one month between each minor version release, so if you k
 | [2.1.0](https://github.com/scikit-hep/awkward/releases/tag/v2.1.0) | 2023&#8209;03&#8209;07 | NumPy 1.17.0 became the minimum version. |
 | [2.2.0](https://github.com/scikit-hep/awkward/releases/tag/v2.2.0) | 2023&#8209;05&#8209;01 | The `flatten_records` argument has been removed from reducers (`ak.all`, `ak.any`, ..., `ak.var`). |
 | | | The `Content.to_numpy()` method has been removed., and replaced by `Content.to_backend_array(..., backend)`. |
+| | | `EmptyForm` and `EmptyArray` cannot receive parameters. |
 | [2.3.0](https://github.com/scikit-hep/awkward/releases/tag/v2.3.0) | 2023&#8209;07&#8209;04 | No support for Python 3.7 ([end of life: 2023-06-27](https://peps.python.org/pep-0537/)); minimum Python version is 3.8. `ak.forms.length_zero_array`'s `highlevel` and `behavior` arguments will be removed. |
 
 | Version number | Target date | Deprecated features to remove in this version |
