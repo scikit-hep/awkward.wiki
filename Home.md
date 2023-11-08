@@ -72,5 +72,6 @@ There will be at least one month between each minor version release, so if you k
 
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:------------:|:--------------------------------------------|
-| 2.5.0          | 2023&#8209;11&#8209;01 | The `ak.to_categorical` function will be removed, in favour of the string-only `ak.str.to_categorical`. This new function requires `pyarrow`.  |
+| 2.5.0          | 2023&#8209;11&#8209;01 | The `ak.to_categorical` function will be removed, in favour of the string-only `ak.str.to_categorical`. This new function requires `pyarrow`. |
+| | | The `forget_length` argument to `ak.typetracer.typetracer_with_report` will be removed, and lengths will always be forgotten. |
 | 2.6.0          | 2024&#8209;01&#8209;01 | |
