@@ -75,4 +75,5 @@ There will be at least one month between each minor version release, so if you k
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:------------:|:--------------------------------------------|
 | 2.6.0          | 2024&#8209;02&#8209;01 | `np.asarray(layout)` will be disabled (currently only possible for `EmptyArray` and `NumpyArray`) |
+|                |                        | fsspec becomes a strict dependency |
 | 2.7.0          | 2024&#8209;04&#8209;01 | |
