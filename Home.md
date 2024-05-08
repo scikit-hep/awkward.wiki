@@ -55,7 +55,7 @@ There will be at least one month between each minor version release, so if you k
 | | | The built-in string and categorical behaviors will be removed. They're already not used internally in the Awkward codebase anymore. |
 | [2.5.0](https://github.com/scikit-hep/awkward/releases/tag/v2.5.0) | 2023&#8209;11&#8209;16 | The `ak.to_categorical` function will be removed, in favour of the string-only `ak.str.to_categorical`. This new function requires `pyarrow`. |
 | | | The `forget_length` argument to `ak.typetracer.typetracer_with_report` will be removed, and lengths will always be forgotten. |
-| 2.6.0          | 2024&#8209;02&#8209;02 | `np.asarray(layout)` will be disabled (currently only possible for `EmptyArray` and `NumpyArray`) |
+| [2.6.0](https://github.com/scikit-hep/awkward/releases/tag/v2.6.0)          | 2024&#8209;02&#8209;02 | `np.asarray(layout)` will be disabled (currently only possible for `EmptyArray` and `NumpyArray`) |
 |                |                        | fsspec becomes a strict dependency |
 
 | Version number | Target date | Deprecated features to remove in this version |
