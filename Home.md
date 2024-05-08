@@ -14,22 +14,6 @@ Awkward 2.x was tested for over a year as a submodule within Awkward 1.x, `awkwa
 
 <a href="https://github.com/scikit-hep/awkward-1.0/blob/main/docs-img/diagrams/awkward-timeline.pdf"><img src="https://raw.githubusercontent.com/scikit-hep/awkward-1.0/main/docs-img/diagrams/awkward-timeline.svg" width="100%"></a>
 
-## Major projects and plans
-
-The following major projects are ongoing:
-
-   * `numba.cuda`: just as Awkward Arrays can be iterated over in `numba.jit` functions, they will be iterable in Numba's CUDA backend as well.
-   * C++ JIT: just as Awkward Arrays can be iterated over in Numba and RDataFrame (which JIT-compiles C++), they will be iterable in plain cppyy as well.
-   * [Kaitai Struct](https://kaitai.io/) → Awkward Array extension compiler: an automated procedure to build Awkward Array-generating Python extensions from Kaitai YAML (through C++).
-
-The following are planned:
-
-   * GPU backend: all `ak.*` functions will be executable on a GPU.
-   * LayoutBuilder in Numba: for building arrays with the same interface as C++ LayoutBuilder, in Numba. (Also pure Python, for testing.)
-   * More I/O formats (at least for data input). In particular, XML, CSV with JSON in cells, HDF5 vlen, Arrow flight/IPC/Feather, Zarr.
-   * `ak.str.*` vectorized string operations (using pyarrow's implementations).
-   * map-lookup behaviors: implementation of the `"__array__": "sorted_map"` type.
-
 ## Deprecation schedule
 
 ### API-breaking changes after 1.0
