@@ -60,5 +60,5 @@ There will be at least one month between each minor version release, so if you k
 
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:------------:|:--------------------------------------------|
-| 2.7.0          | 2024&#8209;06&#8209;01 | |
-| 2.8.0          | 2024&#8209;08&#8209;01 | |
+| 2.7.0          | 2024&#8209;07&#8209;01 | |
+| 2.8.0          | 2024&#8209;09&#8209;01 | |
