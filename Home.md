@@ -57,7 +57,7 @@ There will be at least one month between each minor version release, so if you k
 | | | The `forget_length` argument to `ak.typetracer.typetracer_with_report` will be removed, and lengths will always be forgotten. |
 | [2.6.0](https://github.com/scikit-hep/awkward/releases/tag/v2.6.0)          | 2024&#8209;02&#8209;02 | `np.asarray(layout)` will be disabled (currently only possible for `EmptyArray` and `NumpyArray`) |
 |                |                        | fsspec becomes a strict dependency |
-| [2.7.0](https://github.com/scikit-hep/awkward/releases/tag/v2.7.0)          | 2024&#8209;11&#8209;07 | |
+| [2.7.0](https://github.com/scikit-hep/awkward/releases/tag/v2.7.0)          | 2024&#8209;11&#8209;07 | No support for Python 3.8 ([end of life](https://peps.python.org/pep-0569/): 2024&#8209;10&#8209;07) |
 
 | Version number | Target date | Deprecated features to remove in this version |
 |:--------------:|:------------:|:--------------------------------------------|
